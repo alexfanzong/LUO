@@ -1,0 +1,367 @@
+{
+  "valid_variants": [
+    {
+      "case": "secondary evidence pending",
+      "schema": "verification",
+      "changes": {
+        "/outcome": "pending_evidence",
+        "/source_status": "insufficient",
+        "/support_relation": "unresolved",
+        "/value_kind": null,
+        "/condition_group_id": null,
+        "/attribution_share": 0,
+        "/missing_evidence": [
+          "Official text and paragraph locator."
+        ],
+        "/reasons": [
+          "Secondary account only."
+        ],
+        "/verification_tier": "unresolved"
+      }
+    },
+    {
+      "case": "ordinary false citation rejected only on this item",
+      "schema": "verification",
+      "changes": {
+        "/source_status": "false_citation",
+        "/outcome": "rejected",
+        "/support_relation": "unchecked",
+        "/attribution_share": 0,
+        "/value_kind": null,
+        "/reasons": [
+          "Frozen paragraph contains no claimed quotation."
+        ],
+        "/verification_tier": "mechanical"
+      }
+    },
+    {
+      "case": "duplicate linked with zero share",
+      "schema": "verification",
+      "changes": {
+        "/outcome": "duplicate",
+        "/value_kind": null,
+        "/attribution_share": 0,
+        "/reasons": [
+          "Previously settled condition."
+        ]
+      }
+    },
+    {
+      "case": "round gate zero and unearned budget",
+      "schema": "contribution_ledger",
+      "changes": {
+        "/miners/0/round_gate": 0,
+        "/miners/0/gate_reasons": [
+          "replay"
+        ],
+        "/miners/0/contribution_units": 0,
+        "/unearned_units": 100,
+        "/miners/0/credits": []
+      }
+    },
+    {
+      "case": "evidence upgrade",
+      "schema": "verification",
+      "changes": {
+        "/value_kind": "evidence_upgrade",
+        "/reasons": [
+          "Adds official support to the known condition."
+        ]
+      }
+    },
+    {
+      "case": "commissioned confirmation",
+      "schema": "verification",
+      "changes": {
+        "/value_kind": "confirmation",
+        "/reasons": [
+          "Independent commissioned check."
+        ]
+      }
+    },
+    {
+      "case": "authentic quotation overread",
+      "schema": "verification",
+      "changes": {
+        "/support_relation": "unsupported",
+        "/outcome": "rejected",
+        "/value_kind": null,
+        "/attribution_share": 0,
+        "/reasons": [
+          "The authentic passage does not support the submitted conclusion."
+        ]
+      }
+    }
+  ],
+  "invalid_variants": [
+    {
+      "case": "no round budget",
+      "schema": "task_manifest",
+      "changes": {
+        "/budget_weights/total_units": 0
+      },
+      "expected_path": "/budget_weights/total_units",
+      "keyword": "minimum"
+    },
+    {
+      "case": "unversioned source",
+      "schema": "task_manifest",
+      "changes": {
+        "/source_manifest/0/sha256": "unknown"
+      },
+      "expected_path": "/source_manifest/0/sha256",
+      "keyword": "pattern"
+    },
+    {
+      "case": "invalid reveal timestamp",
+      "schema": "task_manifest",
+      "changes": {
+        "/reveal_deadline": "tomorrow"
+      },
+      "expected_path": "/reveal_deadline",
+      "keyword": "format"
+    },
+    {
+      "case": "miner claims validator credit",
+      "schema": "contribution",
+      "changes": {
+        "/value_kind": "discovery"
+      },
+      "expected_path": "",
+      "keyword": "additionalProperties"
+    },
+    {
+      "case": "value used as submission action",
+      "schema": "contribution",
+      "changes": {
+        "/kind": "discovery"
+      },
+      "expected_path": "/kind",
+      "keyword": "enum"
+    },
+    {
+      "case": "quote contains only whitespace",
+      "schema": "contribution",
+      "changes": {
+        "/evidence_spans/0/quote": "  "
+      },
+      "expected_path": "/evidence_spans/0/quote",
+      "keyword": "pattern"
+    },
+    {
+      "case": "accept a false citation",
+      "schema": "verification",
+      "changes": {
+        "/source_status": "false_citation"
+      },
+      "expected_path": "/outcome",
+      "keyword": "const"
+    },
+    {
+      "case": "pending without specifying gap",
+      "schema": "verification",
+      "changes": {
+        "/outcome": "pending_evidence",
+        "/source_status": "insufficient",
+        "/value_kind": null,
+        "/attribution_share": 0
+      },
+      "expected_path": "/missing_evidence",
+      "keyword": "minItems"
+    },
+    {
+      "case": "duplicate gets positive attribution",
+      "schema": "verification",
+      "changes": {
+        "/outcome": "duplicate",
+        "/value_kind": null
+      },
+      "expected_path": "/attribution_share",
+      "keyword": "const"
+    },
+    {
+      "case": "accepted despite round violation",
+      "schema": "verification",
+      "changes": {
+        "/gate_reasons": [
+          "replay"
+        ]
+      },
+      "expected_path": "/outcome",
+      "keyword": "const"
+    },
+    {
+      "case": "same finding published twice",
+      "schema": "map_packet",
+      "changes": {
+        "/accepted_findings": [
+          "f1",
+          "f1"
+        ]
+      },
+      "expected_path": "/accepted_findings",
+      "keyword": "uniqueItems"
+    },
+    {
+      "case": "unexplained evidence gap",
+      "schema": "map_packet",
+      "changes": {
+        "/unresolved_gaps": [
+          {
+            "contribution_id": "c2",
+            "missing_evidence": [],
+            "round_id": "round-1",
+            "uid": 1
+          }
+        ]
+      },
+      "expected_path": "/unresolved_gaps/0/missing_evidence",
+      "keyword": "minItems"
+    },
+    {
+      "case": "finding has no verification",
+      "schema": "knowledge_ledger",
+      "changes": {
+        "/findings/0/verification_ids": []
+      },
+      "expected_path": "/findings/0/verification_ids",
+      "keyword": "minItems"
+    },
+    {
+      "case": "put payment in knowledge entry",
+      "schema": "knowledge_ledger",
+      "changes": {
+        "/findings/0/reward": 100
+      },
+      "expected_path": "/findings/0",
+      "keyword": "additionalProperties"
+    },
+    {
+      "case": "disqualified miner retains score",
+      "schema": "contribution_ledger",
+      "changes": {
+        "/miners/0/round_gate": 0,
+        "/miners/0/gate_reasons": [
+          "replay"
+        ]
+      },
+      "expected_path": "/miners/0/contribution_units",
+      "keyword": "const"
+    },
+    {
+      "case": "confuse observed incentive with contribution",
+      "schema": "contribution_ledger",
+      "changes": {
+        "/miners/0/actual_incentive": 15
+      },
+      "expected_path": "/miners/0",
+      "keyword": "additionalProperties"
+    },
+    {
+      "case": "negative unearned amount",
+      "schema": "contribution_ledger",
+      "changes": {
+        "/unearned_units": -1
+      },
+      "expected_path": "/unearned_units",
+      "keyword": "minimum"
+    },
+    {
+      "case": "impossible calendar date",
+      "schema": "task_manifest",
+      "changes": {
+        "/cutoff_time": "2026-02-30T12:00:00Z"
+      },
+      "expected_path": "/cutoff_time",
+      "keyword": "format"
+    },
+    {
+      "case": "unknown verification tier",
+      "schema": "verification",
+      "changes": {
+        "/verification_tier": "model_guess"
+      },
+      "expected_path": "/verification_tier",
+      "keyword": "enum"
+    },
+    {
+      "case": "overread accepted",
+      "schema": "verification",
+      "changes": {
+        "/support_relation": "unsupported"
+      },
+      "expected_path": "/outcome",
+      "keyword": "const"
+    },
+    {
+      "case": "overread labeled as false citation",
+      "schema": "verification",
+      "changes": {
+        "/support_relation": "unsupported",
+        "/outcome": "rejected",
+        "/value_kind": null,
+        "/attribution_share": 0,
+        "/reasons": [
+          "The authentic passage does not support the submitted conclusion."
+        ],
+        "/source_status": "false_citation"
+      },
+      "expected_path": "/source_status",
+      "keyword": "const"
+    },
+    {
+      "case": "mechanical label claims semantic acceptance",
+      "schema": "verification",
+      "changes": {
+        "/verification_tier": "mechanical"
+      },
+      "expected_path": "/verification_tier",
+      "keyword": "const"
+    },
+    {
+      "case": "unscoped gap in knowledge_ledger",
+      "schema": "knowledge_ledger",
+      "changes": {
+        "/unresolved_gaps": [
+          {
+            "contribution_id": "c",
+            "missing_evidence": [
+              "missing"
+            ]
+          }
+        ]
+      },
+      "expected_path": "/unresolved_gaps/0",
+      "keyword": "required"
+    },
+    {
+      "case": "unscoped gap in map_packet",
+      "schema": "map_packet",
+      "changes": {
+        "/unresolved_gaps": [
+          {
+            "contribution_id": "c",
+            "missing_evidence": [
+              "missing"
+            ]
+          }
+        ]
+      },
+      "expected_path": "/unresolved_gaps/0",
+      "keyword": "required"
+    },
+    {
+      "case": "gate zero retains a credit line",
+      "schema": "contribution_ledger",
+      "changes": {
+        "/miners/0/round_gate": 0,
+        "/miners/0/gate_reasons": [
+          "replay"
+        ],
+        "/miners/0/contribution_units": 0
+      },
+      "expected_path": "/miners/0/credits",
+      "keyword": "maxItems"
+    }
+  ]
+}

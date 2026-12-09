@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:luo:luo.contribution.v2",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "luo.contribution.v2"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "round_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "contribution_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "kind": {
+      "enum": [
+        "establish",
+        "confirm",
+        "challenge",
+        "correct",
+        "update"
+      ]
+    },
+    "target_claim_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "proposition": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "evidence_spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "locator": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "quote": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "source_id",
+          "locator",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "rationale": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "business_impact": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "remaining_uncertainty": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "round_id",
+    "contribution_id",
+    "kind",
+    "target_claim_id",
+    "proposition",
+    "source_refs",
+    "evidence_spans",
+    "rationale",
+    "business_impact",
+    "remaining_uncertainty"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,387 @@
+{
+  "manifest": {
+    "schema_version": "luo.task_manifest.v2",
+    "task_id": "demo",
+    "round_id": "first",
+    "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+    "question": "When must the fictional reserve report be published?",
+    "source_manifest": [
+      {
+        "source_id": "rule",
+        "locator": "fixture:rule",
+        "authority": "official",
+        "sha256": "0812e2f9df509329b748db546756cfc4f28855f0c690aef3cc83e7a46c1f0cbb"
+      },
+      {
+        "source_id": "secondary",
+        "locator": "fixture:secondary",
+        "authority": "secondary",
+        "sha256": "c03c75cd8cd97b92b6cd60c195271c72e762d38b4c46c81e4d0f54d8234af4b0"
+      }
+    ],
+    "jurisdictions": [
+      "DEMO"
+    ],
+    "cutoff_time": "2026-12-07T12:00:00Z",
+    "known_issues": [],
+    "rubric_version": "demo-1",
+    "policy_version": "equal-cap-1",
+    "budget_weights": {
+      "total_units": 100,
+      "group_caps": [
+        {
+          "condition_group_id": "reporting",
+          "units": 80
+        }
+      ],
+      "upgrade_reserve_units": 15,
+      "confirmation_cap_units": 5
+    },
+    "commit_deadline": "2026-12-07T13:00:00Z",
+    "reveal_deadline": "2026-12-07T14:00:00Z"
+  },
+  "baseline": {
+    "genesis": true
+  },
+  "sources": {
+    "rule": "Monthly reports are required.\nWritten waivers allow quarterly reporting.",
+    "secondary": "A reporter repeats the monthly rule."
+  },
+  "rubric": {
+    "version": "demo-1",
+    "rules": [
+      {
+        "target_claim_id": "monthly-rule",
+        "proposition": "Monthly reports are required.",
+        "kind": "establish",
+        "evidence_spans": [
+          {
+            "source_id": "rule",
+            "locator": "line:1",
+            "quote": "Monthly reports are required."
+          }
+        ],
+        "condition_group_id": "reporting",
+        "finding_id": "monthly",
+        "support_relation": "supports",
+        "value_kind": "discovery",
+        "budget_pool": "group"
+      },
+      {
+        "target_claim_id": "monthly-rule",
+        "proposition": "File a report every month.",
+        "kind": "establish",
+        "evidence_spans": [
+          {
+            "source_id": "rule",
+            "locator": "line:1",
+            "quote": "Monthly reports are required."
+          }
+        ],
+        "condition_group_id": "reporting",
+        "finding_id": "monthly",
+        "support_relation": "supports",
+        "value_kind": "discovery",
+        "budget_pool": "group"
+      },
+      {
+        "target_claim_id": "monthly-rule",
+        "proposition": "Written waivers allow quarterly reporting.",
+        "kind": "update",
+        "evidence_spans": [
+          {
+            "source_id": "rule",
+            "locator": "line:2",
+            "quote": "Written waivers allow quarterly reporting."
+          }
+        ],
+        "condition_group_id": "reporting",
+        "finding_id": "waiver",
+        "support_relation": "conditional",
+        "value_kind": "discovery",
+        "budget_pool": "upgrade_reserve"
+      }
+    ]
+  },
+  "roster": [
+    {
+      "uid": 1,
+      "hotkey": "27f42e14ea72abdc823a94d1ec7a14c83ad28c4281c625ebc64c623d787b3481"
+    },
+    {
+      "uid": 2,
+      "hotkey": "2fb7bd923020f05d00f90cfbde68a4a4ddb356683848256337f9a4409c2919ce"
+    },
+    {
+      "uid": 3,
+      "hotkey": "05f713b23b65e872602fd7ec255a43e73236a82b60bff29f069274e21e6d7a0f"
+    }
+  ],
+  "closed_at": "2026-12-07T14:00:00Z",
+  "events": [
+    {
+      "received_uid": 1,
+      "received_at": "2026-12-07T12:30:00Z",
+      "message": {
+        "task_id": "demo",
+        "round_id": "first",
+        "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+        "manifest_hash": "2e2822c4cd97893897a5bb525f228e3268f256bcde2c3affa0229f613acdb039",
+        "miner_hotkey": "27f42e14ea72abdc823a94d1ec7a14c83ad28c4281c625ebc64c623d787b3481",
+        "uid": 1,
+        "contribution_id": "first",
+        "phase": "commit",
+        "commitment": "356071cc716e7d33c30f18fa5a3fd5f6b215302e11851e271c9ea7e71430b020"
+      },
+      "signature": "73badcf038b2075861d8c305b269e59eda88c8094e407a8b2b1033b7166c95af07cea3570fe2cdf542bc14f3f7e80618d3615c75943ce1456003ec1bf4641608"
+    },
+    {
+      "received_uid": 2,
+      "received_at": "2026-12-07T12:30:00Z",
+      "message": {
+        "task_id": "demo",
+        "round_id": "first",
+        "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+        "manifest_hash": "2e2822c4cd97893897a5bb525f228e3268f256bcde2c3affa0229f613acdb039",
+        "miner_hotkey": "2fb7bd923020f05d00f90cfbde68a4a4ddb356683848256337f9a4409c2919ce",
+        "uid": 2,
+        "contribution_id": "independent",
+        "phase": "commit",
+        "commitment": "f516b9f7386e905562fc460de783cc57627d6fe65c42d204793f121a8a3ad132"
+      },
+      "signature": "8b4e6e9004b6493f7bdeac25e4e53e8f3a08a7bdb2366b5429ccca3c2aa39777e482b1702b5c61860bd1e18a235aa3d05b244c9b88c0d3d1828522c116bc1306"
+    },
+    {
+      "received_uid": 3,
+      "received_at": "2026-12-07T12:30:00Z",
+      "message": {
+        "task_id": "demo",
+        "round_id": "first",
+        "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+        "manifest_hash": "2e2822c4cd97893897a5bb525f228e3268f256bcde2c3affa0229f613acdb039",
+        "miner_hotkey": "05f713b23b65e872602fd7ec255a43e73236a82b60bff29f069274e21e6d7a0f",
+        "uid": 3,
+        "contribution_id": "exception",
+        "phase": "commit",
+        "commitment": "34173e0b17237e9c13f805f80327b7ebcbf6ff81c90194778ab64a01dfd51dc3"
+      },
+      "signature": "d6d85cf6d95aa4da0726204d7aa59685be28eb35f28c3f63cc2a623a1b0c0f223953dc617561d0eae2b77830d26173c720d9353d51ead6f4b072a947228e2700"
+    },
+    {
+      "received_uid": 2,
+      "received_at": "2026-12-07T12:30:00Z",
+      "message": {
+        "task_id": "demo",
+        "round_id": "first",
+        "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+        "manifest_hash": "2e2822c4cd97893897a5bb525f228e3268f256bcde2c3affa0229f613acdb039",
+        "miner_hotkey": "2fb7bd923020f05d00f90cfbde68a4a4ddb356683848256337f9a4409c2919ce",
+        "uid": 2,
+        "contribution_id": "false",
+        "phase": "commit",
+        "commitment": "487cca23422bf4f23d47a287be292b3765369503b271dc13751add9e4d0c3911"
+      },
+      "signature": "617641a2434d271da6f5567927f1cbcb92b10b5e9a15601696824491b95671729738201a7b061d1b3e1c4921b9dbb1d3d20cafb61f4d9ea302bc6ed68bcb2a0d"
+    },
+    {
+      "received_uid": 3,
+      "received_at": "2026-12-07T12:30:00Z",
+      "message": {
+        "task_id": "demo",
+        "round_id": "first",
+        "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+        "manifest_hash": "2e2822c4cd97893897a5bb525f228e3268f256bcde2c3affa0229f613acdb039",
+        "miner_hotkey": "05f713b23b65e872602fd7ec255a43e73236a82b60bff29f069274e21e6d7a0f",
+        "uid": 3,
+        "contribution_id": "gap",
+        "phase": "commit",
+        "commitment": "6cf47015abacf39908dd1b3ff3163d8e8e5a7e2370aae40545b9ac34854070f4"
+      },
+      "signature": "e7253a7cd4d92d3f1d9dbd318aa0f800ac9f0c77bb2e4c0da3363c1b5c723209415b0e4c9ac279733626da46c50a9cfe055602c2000b334cb965ab4c31199907"
+    },
+    {
+      "received_uid": 1,
+      "received_at": "2026-12-07T13:30:00Z",
+      "message": {
+        "task_id": "demo",
+        "round_id": "first",
+        "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+        "manifest_hash": "2e2822c4cd97893897a5bb525f228e3268f256bcde2c3affa0229f613acdb039",
+        "miner_hotkey": "27f42e14ea72abdc823a94d1ec7a14c83ad28c4281c625ebc64c623d787b3481",
+        "uid": 1,
+        "contribution_id": "first",
+        "phase": "reveal",
+        "salt": "ac83ae08e6bf86c4d2283f782fb47e708ab0a54a39b2cd73a004afef1e31ff44",
+        "contribution": {
+          "schema_version": "luo.contribution.v2",
+          "task_id": "demo",
+          "round_id": "first",
+          "contribution_id": "first",
+          "kind": "establish",
+          "target_claim_id": "monthly-rule",
+          "proposition": "Monthly reports are required.",
+          "source_refs": [
+            "rule"
+          ],
+          "evidence_spans": [
+            {
+              "source_id": "rule",
+              "locator": "line:1",
+              "quote": "Monthly reports are required."
+            }
+          ],
+          "rationale": "Adds a limited exception.",
+          "business_impact": "Check waiver before scheduling reports.",
+          "remaining_uncertainty": "Waiver duration unspecified."
+        }
+      },
+      "signature": "569dcdda233cc1b8858003ce3e2a88f0d584387868f75f2a0430c0a2fba2faac0b0a55a9bed71d0ae91db172e50a85943bd0b1735627f23a83c22935abf76b0e"
+    },
+    {
+      "received_uid": 2,
+      "received_at": "2026-12-07T13:30:00Z",
+      "message": {
+        "task_id": "demo",
+        "round_id": "first",
+        "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+        "manifest_hash": "2e2822c4cd97893897a5bb525f228e3268f256bcde2c3affa0229f613acdb039",
+        "miner_hotkey": "2fb7bd923020f05d00f90cfbde68a4a4ddb356683848256337f9a4409c2919ce",
+        "uid": 2,
+        "contribution_id": "independent",
+        "phase": "reveal",
+        "salt": "be8a92733b3bb4a62b1b81af9f07ebc46efa96f2eb4d94a4f391f86650715221",
+        "contribution": {
+          "schema_version": "luo.contribution.v2",
+          "task_id": "demo",
+          "round_id": "first",
+          "contribution_id": "independent",
+          "kind": "establish",
+          "target_claim_id": "monthly-rule",
+          "proposition": "File a report every month.",
+          "source_refs": [
+            "rule"
+          ],
+          "evidence_spans": [
+            {
+              "source_id": "rule",
+              "locator": "line:1",
+              "quote": "Monthly reports are required."
+            }
+          ],
+          "rationale": "Adds a limited exception.",
+          "business_impact": "Check waiver before scheduling reports.",
+          "remaining_uncertainty": "Waiver duration unspecified."
+        }
+      },
+      "signature": "456ffdb8c5b1562d5893c2f09cefea64b4313f819311dbe1d1bc94661bd98e878b5b2e5f51206fba88179438d9317989e558ad1c7bcb37b6dd2749ac8b49aa02"
+    },
+    {
+      "received_uid": 3,
+      "received_at": "2026-12-07T13:30:00Z",
+      "message": {
+        "task_id": "demo",
+        "round_id": "first",
+        "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+        "manifest_hash": "2e2822c4cd97893897a5bb525f228e3268f256bcde2c3affa0229f613acdb039",
+        "miner_hotkey": "05f713b23b65e872602fd7ec255a43e73236a82b60bff29f069274e21e6d7a0f",
+        "uid": 3,
+        "contribution_id": "exception",
+        "phase": "reveal",
+        "salt": "32a65e839e705e5be3a1d870919ff688710b2e45c37d9f4eed741e4e01113652",
+        "contribution": {
+          "schema_version": "luo.contribution.v2",
+          "task_id": "demo",
+          "round_id": "first",
+          "contribution_id": "exception",
+          "kind": "update",
+          "target_claim_id": "monthly-rule",
+          "proposition": "Written waivers allow quarterly reporting.",
+          "source_refs": [
+            "rule"
+          ],
+          "evidence_spans": [
+            {
+              "source_id": "rule",
+              "locator": "line:2",
+              "quote": "Written waivers allow quarterly reporting."
+            }
+          ],
+          "rationale": "Adds a limited exception.",
+          "business_impact": "Check waiver before scheduling reports.",
+          "remaining_uncertainty": "Waiver duration unspecified."
+        }
+      },
+      "signature": "bfff023514a5d101de9c67fc31d59545e96351d8797d7b3f2995c988212a3d9928b06fead389badb233d9b0bcf6ebb247d77bb3633fec524d9d810001e77b508"
+    },
+    {
+      "received_uid": 2,
+      "received_at": "2026-12-07T13:30:00Z",
+      "message": {
+        "task_id": "demo",
+        "round_id": "first",
+        "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+        "manifest_hash": "2e2822c4cd97893897a5bb525f228e3268f256bcde2c3affa0229f613acdb039",
+        "miner_hotkey": "2fb7bd923020f05d00f90cfbde68a4a4ddb356683848256337f9a4409c2919ce",
+        "uid": 2,
+        "contribution_id": "false",
+        "phase": "reveal",
+        "salt": "ed7ee4e11704622bc2689e46074878770117b2fb6cb67353ca777956d812399e",
+        "contribution": {
+          "schema_version": "luo.contribution.v2",
+          "task_id": "demo",
+          "round_id": "first",
+          "contribution_id": "false",
+          "kind": "establish",
+          "target_claim_id": "monthly-rule",
+          "proposition": "Monthly reports are required.",
+          "source_refs": [
+            "rule"
+          ],
+          "evidence_spans": [
+            {
+              "source_id": "rule",
+              "locator": "line:1",
+              "quote": "Fictional absent text."
+            }
+          ],
+          "rationale": "Adds a limited exception.",
+          "business_impact": "Check waiver before scheduling reports.",
+          "remaining_uncertainty": "Waiver duration unspecified."
+        }
+      },
+      "signature": "cb4730fc1f43f9dca21c955f350be35cd3af9d8c3dcc9b49392c8fe66ecdfb3f91d58b82ff0d5b10f9536e29187967408acf5df30e631afb8af6d7f6f17e2400"
+    },
+    {
+      "received_uid": 3,
+      "received_at": "2026-12-07T13:30:00Z",
+      "message": {
+        "task_id": "demo",
+        "round_id": "first",
+        "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+        "manifest_hash": "2e2822c4cd97893897a5bb525f228e3268f256bcde2c3affa0229f613acdb039",
+        "miner_hotkey": "05f713b23b65e872602fd7ec255a43e73236a82b60bff29f069274e21e6d7a0f",
+        "uid": 3,
+        "contribution_id": "gap",
+        "phase": "reveal",
+        "salt": "c1cd76c40e16eaa10ab9e3d9feb1b97e4219a746c09aee9e8263591978fb2f80",
+        "contribution": {
+          "schema_version": "luo.contribution.v2",
+          "task_id": "demo",
+          "round_id": "first",
+          "contribution_id": "gap",
+          "kind": "establish",
+          "target_claim_id": "monthly-rule",
+          "proposition": "Monthly reports are required.",
+          "source_refs": [],
+          "evidence_spans": [],
+          "rationale": "Adds a limited exception.",
+          "business_impact": "Check waiver before scheduling reports.",
+          "remaining_uncertainty": "Waiver duration unspecified."
+        }
+      },
+      "signature": "8dc9d7769f690b6c5f18bbaa04984e764211cadd3ba6d71cc59d51ccb352d72268b5d5e818c2cbd61bb301491cb81e604178d9ec6f2f6fcce8d2d380c955630b"
+    }
+  ],
+  "freeze_signature": "91cb34304d4aefd7792db0fec83999dfdae96dd817eba7c61c1f8007644008568c06ffc65d21f8bd120a1614f3177838902730050649907344d838215d7fd20a",
+  "close_signature": "d67bcf6f9f4bb1cbf87e63203b19ad38a4a76060e3be286405c60b0f74038b274091fdb3875d52f3604b4d6376fd2f7ee9c64cd4159fa7eb4bab97f7a676930c"
+}

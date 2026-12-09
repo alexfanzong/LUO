@@ -1,0 +1,144 @@
+{
+  "task_manifest": {
+    "schema_version": "luo.task_manifest.v2",
+    "task_id": "demo",
+    "round_id": "round-1",
+    "baseline_hash": "18d00469935381e03db216c154555eb8d939a82ca2dc16b4239e2cf9b7664640",
+    "question": "When must the fictional reserve report be published?",
+    "source_manifest": [
+      {
+        "source_id": "rule",
+        "sha256": "26595d0f2e88f1ad1a3d296add585993f9ae8bda31b60bea0149c7401f5b7fdb",
+        "locator": "demo:reserve-rule",
+        "authority": "official"
+      }
+    ],
+    "jurisdictions": [
+      "DEMO"
+    ],
+    "cutoff_time": "2026-12-07T12:00:00Z",
+    "known_issues": [
+      "monthly-rule"
+    ],
+    "rubric_version": "demo-1",
+    "policy_version": "equal-cap-1",
+    "budget_weights": {
+      "total_units": 100,
+      "group_caps": [
+        {
+          "condition_group_id": "reporting",
+          "units": 80
+        }
+      ],
+      "upgrade_reserve_units": 15,
+      "confirmation_cap_units": 5
+    },
+    "commit_deadline": "2026-12-07T13:00:00Z",
+    "reveal_deadline": "2026-12-07T14:00:00Z"
+  },
+  "contribution": {
+    "schema_version": "luo.contribution.v2",
+    "task_id": "demo",
+    "round_id": "round-1",
+    "contribution_id": "c1",
+    "kind": "update",
+    "target_claim_id": "monthly-rule",
+    "proposition": "Written waivers allow quarterly reporting.",
+    "source_refs": [
+      "rule"
+    ],
+    "evidence_spans": [
+      {
+        "source_id": "rule",
+        "locator": "section 2",
+        "quote": "Written waivers allow quarterly reporting."
+      }
+    ],
+    "rationale": "Adds a limited exception.",
+    "business_impact": "Check waiver before scheduling reports.",
+    "remaining_uncertainty": "Waiver duration unspecified."
+  },
+  "verification": {
+    "schema_version": "luo.verification.v2",
+    "task_id": "demo",
+    "round_id": "round-1",
+    "verification_id": "v1",
+    "contribution_id": "c1",
+    "source_status": "verified",
+    "support_relation": "conditional",
+    "outcome": "accepted",
+    "condition_group_id": "reporting",
+    "value_kind": "discovery",
+    "attribution_share": 1,
+    "gate_reasons": [],
+    "reasons": [
+      "New exception in section 2."
+    ],
+    "missing_evidence": [],
+    "verification_tier": "semantic_reviewed"
+  },
+  "knowledge_ledger": {
+    "schema_version": "luo.knowledge_ledger.v2",
+    "task_id": "demo",
+    "round_id": "round-1",
+    "ledger_id": "knowledge-1",
+    "baseline_hash": "18d00469935381e03db216c154555eb8d939a82ca2dc16b4239e2cf9b7664640",
+    "findings": [
+      {
+        "finding_id": "f1",
+        "condition_group_id": "reporting",
+        "target_claim_id": "monthly-rule",
+        "proposition": "Written waivers allow quarterly reporting.",
+        "verification_ids": [
+          "v1"
+        ],
+        "source_refs": [
+          "rule"
+        ]
+      }
+    ],
+    "divergence_branches": [],
+    "unresolved_gaps": []
+  },
+  "map_packet": {
+    "schema_version": "luo.map_packet.v2",
+    "task_id": "demo",
+    "round_id": "round-1",
+    "packet_id": "packet-1",
+    "accepted_findings": [
+      "f1"
+    ],
+    "divergence_branches": [],
+    "unresolved_gaps": [],
+    "ledger_hash": "fca03d5bb3e0ab3b7e288a77d3438c40884f485206a4b7af661bbbe517d0437d",
+    "downstream_constraints": [
+      "Check written waiver."
+    ]
+  },
+  "contribution_ledger": {
+    "schema_version": "luo.contribution_ledger.v2",
+    "task_id": "demo",
+    "round_id": "round-1",
+    "ledger_id": "credits-1",
+    "policy_version": "equal-cap-1",
+    "total_units": 100,
+    "unearned_units": 85,
+    "miners": [
+      {
+        "uid": 1,
+        "round_gate": 1,
+        "gate_reasons": [],
+        "credits": [
+          {
+            "verification_id": "v1",
+            "condition_group_id": "reporting",
+            "value_kind": "discovery",
+            "budget_pool": "upgrade_reserve",
+            "units": 15
+          }
+        ],
+        "contribution_units": 15
+      }
+    ]
+  }
+}

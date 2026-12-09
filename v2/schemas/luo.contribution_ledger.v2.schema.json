@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:luo:luo.contribution_ledger.v2",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "luo.contribution_ledger.v2"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "round_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "ledger_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "policy_version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "total_units": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "unearned_units": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "miners": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "uid": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "round_gate": {
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "gate_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "minItems": 0
+          },
+          "credits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "verification_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+                },
+                "value_kind": {
+                  "enum": [
+                    "discovery",
+                    "evidence_upgrade",
+                    "confirmation"
+                  ]
+                },
+                "condition_group_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+                },
+                "budget_pool": {
+                  "enum": [
+                    "group",
+                    "upgrade_reserve",
+                    "confirmation"
+                  ]
+                },
+                "units": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "verification_id",
+                "value_kind",
+                "condition_group_id",
+                "budget_pool",
+                "units"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "contribution_units": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "uid",
+          "round_gate",
+          "gate_reasons",
+          "credits",
+          "contribution_units"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "round_gate": {
+                  "const": 0
+                }
+              },
+              "required": [
+                "round_gate"
+              ]
+            },
+            "then": {
+              "properties": {
+                "contribution_units": {
+                  "const": 0
+                },
+                "gate_reasons": {
+                  "minItems": 1
+                },
+                "credits": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "round_gate": {
+                  "const": 1
+                }
+              },
+              "required": [
+                "round_gate"
+              ]
+            },
+            "then": {
+              "properties": {
+                "gate_reasons": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_id",
+    "round_id",
+    "ledger_id",
+    "policy_version",
+    "total_units",
+    "unearned_units",
+    "miners"
+  ],
+  "additionalProperties": false
+}
