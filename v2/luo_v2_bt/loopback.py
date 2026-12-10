@@ -7,7 +7,7 @@ import os
 import secrets
 import socket
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 from typing import ClassVar
@@ -15,6 +15,7 @@ from unittest.mock import patch
 
 V2 = Path(__file__).resolve().parents[1]
 
+from aiohttp import ClientSession
 from bittensor.core.axon import Axon
 from bittensor.core.chain_data.axon_info import AxonInfo
 from bittensor.core.dendrite import Dendrite
@@ -24,6 +25,7 @@ from bittensor_wallet import Keypair
 from uvicorn import Server
 from .isolation import loopback_only
 from .sr25519 import verify
+from .receiver import RoundClock, StrictJSONResponse, decode_json
 from offline import validate
 from luo_v2_core.protocol import canonical, commitment, digest, new_salt
 from luo_v2_core.round import close_receipt, freeze_receipt, run_round
@@ -33,10 +35,6 @@ class LuoRound(Synapse):
     request: str = ""
     reply: str = ""
     required_hash_fields: ClassVar[tuple[str, ...]] = ("request",)
-
-
-def now():
-    return datetime.now(timezone.utc)
 
 
 def sign(key, message):
@@ -53,16 +51,17 @@ async def serve_miner(uid, control, coordinator):
     example = next(e["message"]["contribution"] for e in fixture["events"]
                    if e["received_uid"] == uid and e["message"]["phase"] == "reveal")
     opened = {}
+    clock = RoundClock()
 
     async def forward(synapse: LuoRound) -> LuoRound:
-        req = json.loads(synapse.request)
+        req = decode_json(synapse.request)
         m = req["manifest"]
         if synapse.dendrite.hotkey != coordinator or req["freeze"]["manifest_hash"] != digest(m):
             raise ValueError("Wrong session")
         if not verify(coordinator, canonical(req["freeze"]), req["attestation"]):
             raise ValueError("Invalid freeze")
         phase = req["phase"]
-        stamp = now()
+        stamp = clock.now()
         boundary = datetime.fromisoformat(m["commit_deadline"])
         end = datetime.fromisoformat(m["reveal_deadline"])
         frozen = digest(req["freeze"])
@@ -121,6 +120,7 @@ def miner(uid, control, coordinator):
 
 
 async def run():
+    clock = RoundClock()
     coordinator = Keypair.create_from_seed(secrets.token_hex(32))
     owner = coordinator.ss58_address
     ctx = mp.get_context("spawn")
@@ -129,6 +129,8 @@ async def run():
     pids = {}
     with patch("bittensor.core.dendrite.networking.get_external_ip", return_value="127.0.0.2"):
         client = Dendrite(wallet=coordinator)
+    # SDK 10.5.0 decodes its outer HTTP document before returning the Synapse.
+    client._session = ClientSession(response_class=StrictJSONResponse)
     try:
         for uid in (1, 2, 3):
             parent, child = ctx.Pipe()
@@ -148,7 +150,7 @@ async def run():
         fixed = template()
         bundle = {k: fixed[k] for k in ("manifest","sources","baseline","rubric")}
         m = bundle["manifest"]
-        start = now()
+        start = clock.now()
         boundary = start + timedelta(seconds=3)
         end = boundary + timedelta(seconds=4)
         m.update(round_id="local-"+secrets.token_hex(8), cutoff_time=start.isoformat(),
@@ -164,10 +166,10 @@ async def run():
             req = {"phase":phase, "manifest":m, "freeze":freeze,"attestation":bundle["freeze_signature"]}
             response = await client.call(target_axon=target, synapse=LuoRound(request=json.dumps(req)),
                                          timeout=2.5, deserialize=False)
-            received = now().isoformat()
+            received = clock.now().isoformat()
             if response.dendrite.status_code != 200:
                 raise RuntimeError(f"UID {uid} {phase}: {response.dendrite.status_code} {response.dendrite.status_message}")
-            body = json.loads(response.reply)
+            body = decode_json(response.reply)
             msg = body["message"]
             if (msg["uid"] != uid or msg["miner_hotkey"] != target.hotkey or msg["phase"] != phase
                     or not verify(target.hotkey, canonical(msg), body["signature"])):
@@ -178,10 +180,10 @@ async def run():
 
         for phase in ("commit","reveal"):
             if phase == "reveal":
-                await asyncio.sleep(max(0, (boundary-now()).total_seconds())+.02)
+                await asyncio.sleep(max(0, (boundary-clock.now()).total_seconds())+.02)
             await asyncio.gather(*(exchange(uid, phase) for uid in endpoints))
-        await asyncio.sleep(max(0, (end-now()).total_seconds())+.02)
-        bundle["closed_at"] = now().isoformat()
+        await asyncio.sleep(max(0, (end-clock.now()).total_seconds())+.02)
+        bundle["closed_at"] = clock.now().isoformat()
         bundle["close_signature"] = sign(coordinator, close_receipt(bundle))
         result = run_round(bundle, owner, verify, validate)
         replay = run_round(json.loads(json.dumps(bundle)), owner, verify, validate)

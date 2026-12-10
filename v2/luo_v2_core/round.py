@@ -3,27 +3,34 @@
 from .protocol import canonical, digest, receipt_time, replay_protocol
 from .review import evaluate, freeze_sources
 from .settlement import settle
+from .semantic import verified_readings
 
 
 def freeze_receipt(bundle):
     """The coordinator approves these inputs before accepting commitments."""
-    return {
+    receipt = {
         "domain": "luo.offline.freeze.v2",
         "manifest_hash": digest(bundle["manifest"]),
         "roster_hash": digest(bundle["roster"]),
         "rubric_hash": digest(bundle["rubric"]),
         "baseline_hash": digest(bundle["baseline"]),
     }
+    if "semantic_reviewer" in bundle:
+        receipt["semantic_reviewer_hash"] = digest(bundle["semantic_reviewer"])
+    return receipt
 
 
 def close_receipt(bundle):
     """The capture process attests the order, sender UIDs and arrival times."""
-    return {
+    receipt = {
         "domain": "luo.offline.close.v2",
         "freeze_hash": digest(freeze_receipt(bundle)),
         "events_hash": digest(bundle["events"]),
         "closed_at": bundle["closed_at"],
     }
+    if "semantic_reviewer" in bundle:
+        receipt["semantic_receipts_hash"] = digest(bundle.get("semantic_receipts", []))
+    return receipt
 
 
 def run_round(bundle, coordinator_hotkey, verify_signature, validate, *, policies=None):
@@ -63,6 +70,7 @@ def run_round(bundle, coordinator_hotkey, verify_signature, validate, *, policie
     sources = {name: value.encode("utf-8") for name, value in bundle["sources"].items()}
     index = freeze_sources(manifest, sources)
     accepted, gates, audit = replay_protocol(manifest, roster, bundle["events"], verify_signature)
+    readings = verified_readings(bundle, coordinator_hotkey, roster, accepted, verify_signature)
     reviewed = []
     for uid, contribution in accepted:
         try:
@@ -71,7 +79,14 @@ def run_round(bundle, coordinator_hotkey, verify_signature, validate, *, policie
             audit.append({"phase": "structure", "uid": uid, "miner_hotkey": roster[uid],
                           "contribution_id": contribution["contribution_id"], "reason": "invalid_schema"})
             continue
-        verdict, rule = evaluate(manifest, uid, contribution, index, bundle["rubric"])
+        reading = readings.get((uid, contribution["contribution_id"]))
+        message = reading["message"] if reading else None
+        verdict, rule = evaluate(manifest, uid, contribution, index, bundle["rubric"], reading=message)
+        if "claim_facts" in contribution:
+            audit.append({"phase": "semantic", "uid": uid, "verification_id": verdict["verification_id"],
+                          "contribution_id": contribution["contribution_id"], "reason": verdict["reasons"][0],
+                          "reading_hash": digest(reading) if reading else None,
+                          "finding_id": rule["finding_id"] if rule else None})
         validate("verification", verdict)
         reviewed.append((uid, contribution, verdict, rule))
     result = settle(manifest, roster, reviewed, gates, previous, policies=policies)

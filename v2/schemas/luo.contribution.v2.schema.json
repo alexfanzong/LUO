@@ -81,6 +81,42 @@
     },
     "remaining_uncertainty": {
       "type": "string"
+    },
+    "claim_facts": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "action": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$"
+        },
+        "modality": {
+          "enum": [
+            "permitted",
+            "required",
+            "prohibited"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "uniqueItems": true,
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "subject",
+        "action",
+        "modality",
+        "conditions"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

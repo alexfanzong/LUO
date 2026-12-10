@@ -8,6 +8,8 @@ import re
 from types import MappingProxyType
 from typing import Mapping
 
+from .semantic import facts_key
+
 
 @dataclass(frozen=True)
 class FrozenSource:
@@ -117,7 +119,7 @@ def _adjudication(rule):
         raise ValueError("accepted rule requires condition_group_id and finding_id")
 
 
-def evaluate(manifest, uid, contribution, sources_index, rubric):
+def evaluate(manifest, uid, contribution, sources_index, rubric, *, reading=None):
     """Evaluate a schema-validated submission. Caller supplies the authenticated UID."""
     if type(uid) is not int or not 0 <= uid <= 65535:
         raise ValueError("invalid UID")
@@ -152,11 +154,29 @@ def evaluate(manifest, uid, contribution, sources_index, rubric):
     record["source_status"] = "verified"
     # The complete reviewed evidence set and action must match. Reordering is immaterial.
     spans = frozenset(map(_span_key, contribution["evidence_spans"]))
-    matches = [
+    candidates = [
         rule for rule in rubric["rules"]
-        if all(rule[field] == contribution[field] for field in ("target_claim_id", "proposition", "kind"))
+        if all(rule[field] == contribution[field] for field in ("target_claim_id", "kind"))
         and frozenset(map(_span_key, rule["evidence_spans"])) == spans
     ]
+    if "claim_facts" in contribution:
+        candidates = [rule for rule in candidates if "claim_facts" in rule]
+        matches = []
+        if reading is not None:
+            if reading["verdict"] == "unsupported":
+                record.update(verification_tier="semantic_reviewed", support_relation="unsupported",
+                              reasons=["The signed reading found the prose unsupported by its cited evidence."])
+                return record, None
+            if reading["verdict"] == "mapped":
+                stated = facts_key(contribution["claim_facts"])
+                if stated != facts_key(reading["facts"]):
+                    record.update(verification_tier="semantic_reviewed", support_relation="unresolved",
+                                  reasons=["The signed reading of the prose conflicts with the submitted facts."])
+                    return record, None
+                matches = [rule for rule in candidates if facts_key(rule["claim_facts"]) == stated]
+    else:
+        matches = [rule for rule in candidates if "claim_facts" not in rule
+                   and rule["proposition"] == contribution["proposition"]]
     if len(matches) > 1:
         raise ValueError("ambiguous rubric contains multiple rules for one evidence set")
     if not matches:
@@ -171,6 +191,9 @@ def evaluate(manifest, uid, contribution, sources_index, rubric):
         return record, None
     if relation not in ("supports", "contradicts", "conditional"):
         raise ValueError("invalid reviewed support relation")
+    if "claim_facts" in rule and not (isinstance(rule.get("canonical_proposition"), str)
+                                         and rule["canonical_proposition"].strip()):
+        raise ValueError("Structured rule requires a reviewed canonical proposition")
     _adjudication(rule)
     if rule["value_kind"] == "confirmation" and uid not in rule["commissioned_uids"]:
         record["reasons"] = ["This UID was not commissioned for confirmation credit."]
