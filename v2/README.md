@@ -42,3 +42,19 @@ python -B -m luo_v2_bt replay /tmp/luo-local-round.json --coordinator PUBLIC_SS5
 The validator and three spawned miners exchange signed commit and reveal messages over localhost using Dendrite and Axon. Each miner generates its key in memory. The validator records arrival times and checks miner identity and phase, then passes the closed journal to the same gated application settlement used offline. For independent replay, pin the coordinator public key separately from the report. The replay command outputs only recomputed application data. PID and HTTP diagnostics describe the original capture.
 
 The loopback roster is local. Against NetUID 525, real membership must be read at a pinned block, real hotkeys must authenticate, and any submitted weight, consensus weight and actual incentive must be observed separately. The two local commands do not perform these operations.
+
+## NetUID 525 read-only rehearsal
+
+From v2, select a signed fixture, a separately pinned source coordinator key, three loopback ports (in UID order) and a new evidence directory:
+
+```sh
+python -B -m luo_v2_bt --dry-run --draft /path/to/round.json \
+  --expected /path/to/expected_result.json --coordinator TRUSTED_DRAFT_PUBLIC_KEY \
+  --ports 18091 18092 18093 --output-dir /path/to/new-evidence
+```
+
+The original Ed25519 bundle must authenticate and exactly reproduce its expected result. A loopback-only subprocess then runs three independent SDK Axons on the specified ports. Every supplied contribution is committed and revealed under fresh SR25519 test identities. The rehearsal rebinds the source's verified semantic decisions to the identical payloads in the new round. The source bundle digest and receipt links are retained. This mode exercises preset answers and recorded readings.
+
+After local shutdown the parent requests the latest finalized NetUID 525 public state. All storage reads use the same block hash. An optional `--metadata-cache PATH` allows the pinned runtime metadata to be decoded locally; live storage values are always fetched. The preview checks the recorded testnet genesis and prior public UID bindings, and maps application units by explicit UID. Ordinary normalization and hypothetical Owner allocation are recorded separately; chain-submitted weights, consensus and incentives remain null.
+
+The evidence directory contains `loopback.json`, `capture.stderr`, `metagraph-525.json`, `weights-preview.json` and `summary.json` (or `failure.json` for an incomplete run). Replay locally with `python -B -m luo_v2_bt replay /path/to/loopback.json --coordinator CAPTURE_PUBLIC_KEY`, using the public key printed/retained by the capture. The three registered endpoints are read as public state and never contacted.

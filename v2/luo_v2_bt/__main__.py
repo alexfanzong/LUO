@@ -1,4 +1,4 @@
-"""Check SDK interfaces or run the local SR25519 transport benchmark."""
+"""Check SDK interfaces, capture a loopback round or preview NetUID 525 without broadcasting."""
 import argparse
 import asyncio
 import json
@@ -19,17 +19,36 @@ def check_sdk():
     return installed
 
 
+def draft_options(parser, required):
+    parser.add_argument("--draft", type=Path, required=required, help="signed Ed25519 source round")
+    parser.add_argument("--expected", type=Path, required=required, help="source expected_result.json")
+    parser.add_argument("--coordinator", required=required, help="pinned source coordinator verify key")
+    parser.add_argument("--ports", nargs=3, type=int, metavar=("UID1","UID2","UID3"), required=required)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command")
+    preview = commands.add_parser("dry-run", help="capture locally, then read and project the 525 roster")
+    draft_options(preview, True)
+    preview.add_argument("--output-dir", required=True, type=Path, help="new directory for run evidence")
+    preview.add_argument("--metadata-cache", type=Path, help="optional verified testnet metadata cache")
     local = commands.add_parser("loopback", help="run three local miners with ephemeral identities")
     local.add_argument("--output", required=True, type=Path, help="new local evidence file")
+    draft_options(local, False)
     replay = commands.add_parser("replay", help="verify and replay a saved SR25519 round")
     replay.add_argument("file", type=Path)
     replay.add_argument("--coordinator", required=True, help="trusted coordinator public SS58 address")
-    args = parser.parse_args()
+    argv = sys.argv[1:]
+    if argv[:1] == ["--dry-run"]:
+        argv = ["dry-run", *argv[1:]]
+    args = parser.parse_args(argv)
     os.environ["READ_ONLY"] = "1"
     installed = check_sdk()
+    if args.command == "dry-run":
+        from .dry_run import dry_run
+        print(json.dumps(dry_run(args), sort_keys=True, allow_nan=False))
+        return
     if args.command == "replay":
         from offline import read_json
         from .sr25519 import replay_report
@@ -42,7 +61,13 @@ def main():
         from .loopback import run
         if args.output.exists():
             parser.error("Output file already exists")
-        report = asyncio.run(run())
+        draft = None
+        if any((args.draft,args.expected,args.coordinator)):
+            if not all((args.draft,args.expected,args.coordinator)):
+                parser.error("A draft needs --draft, --expected and --coordinator together")
+            from .dry_run import load_reference
+            draft, _ = load_reference(args.draft,args.expected,args.coordinator)
+        report = asyncio.run(run(draft=draft, ports=args.ports))
         with args.output.open("x", encoding="utf-8") as handle:
             json.dump(report, handle, ensure_ascii=False, indent=2, allow_nan=False)
         print(json.dumps({k:v for k,v in report.items() if k not in ("result","bundle")}, sort_keys=True))
