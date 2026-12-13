@@ -47,8 +47,8 @@ def template():
     return json.loads((V2 / "examples/offline/signed-round.json").read_text())
 
 
-async def serve_miner(uid, control, coordinator, examples, local_port):
-    secret = Keypair.create_from_seed(secrets.token_hex(32))
+async def serve_miner(uid, control, coordinator, examples, local_port, key_loader):
+    secret = key_loader(uid) if key_loader else Keypair.create_from_seed(secrets.token_hex(32))
     opened = {}
     clock = RoundClock()
 
@@ -108,10 +108,10 @@ async def serve_miner(uid, control, coordinator, examples, local_port):
             control.close()
 
 
-def miner(uid, control, coordinator, examples, local_port):
+def miner(uid, control, coordinator, examples, local_port, key_loader):
     sys.addaudithook(loopback_only)
     try:
-        asyncio.run(serve_miner(uid, control, coordinator, examples, local_port))
+        asyncio.run(serve_miner(uid, control, coordinator, examples, local_port, key_loader))
     finally:
         # SDK 10.5.0 registers this listener at interpreter exit, after the
         # spawned worker's queue cleanup. Drain it here while the pipe is open.
@@ -120,15 +120,17 @@ def miner(uid, control, coordinator, examples, local_port):
         listener.stop()
 
 
-async def run(*, draft=None, ports=None):
+async def run(*, draft=None, ports=None, coordinator_key=None, miner_key_loader=None):
     """Run a legacy or custom fixture. The caller pins the draft coordinator and verifies its replay."""
+    if (coordinator_key is None) != (miner_key_loader is None):
+        raise ValueError("A coordinator and a miner loader must be supplied together")
     ports = local_ports(ports)
     fixed = template() if draft is None else draft
     examples = miner_inputs(fixed, all_items=draft is not None)
     source_hash = digest(fixed)
     reviewer = Keypair.create_from_seed(secrets.token_hex(32)) if "semantic_reviewer" in fixed else None
     clock = RoundClock()
-    coordinator = Keypair.create_from_seed(secrets.token_hex(32))
+    coordinator = coordinator_key if coordinator_key is not None else Keypair.create_from_seed(secrets.token_hex(32))
     owner = coordinator.ss58_address
     ctx = mp.get_context("spawn")
     workers = []
@@ -139,14 +141,16 @@ async def run(*, draft=None, ports=None):
     # SDK 10.5.0 decodes its outer HTTP document before returning the Synapse.
     client._session = ClientSession(response_class=StrictJSONResponse)
     try:
+        # Serialize startup for interactive key loaders. The parent never receives
+        # a miner signing key; each worker returns only its public AxonInfo.
         for uid in (1, 2, 3):
             parent, child = ctx.Pipe()
-            proc = ctx.Process(target=miner, args=(uid, child, owner, examples[uid], ports[uid-1]), daemon=True)
+            proc = ctx.Process(target=miner, daemon=True,
+                               args=(uid, child, owner, examples[uid], ports[uid-1], miner_key_loader))
             proc.start()
             child.close()
             workers.append((uid, proc, parent))
-        for uid, proc, parent in workers:
-            if not parent.poll(20):
+            if not parent.poll(300 if miner_key_loader else 20):
                 raise RuntimeError(f"Miner {uid} readiness timed out")
             try:
                 pid, info = parent.recv()
