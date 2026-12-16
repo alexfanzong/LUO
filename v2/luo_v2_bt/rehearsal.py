@@ -1,24 +1,27 @@
-"""Inputs and provenance for the three-miner local benchmark."""
+"""Inputs and provenance for the three- or four-miner local benchmark."""
 from offline import validate, verify_ed25519
 from luo_v2_core.protocol import canonical, digest, replay_protocol
 from luo_v2_core.semantic import reading_message
 
 
-def local_ports(ports):
+def local_ports(ports, *, count=3):
+    if count not in (3,4):
+        raise ValueError("Only three or four miners supported")
     if ports is None:
-        return (0, 0, 0)  # Let the OS bind separate ephemeral ports.
+        return (0,)*count  # Let the OS bind separate ephemeral ports.
     ports = tuple(ports)
-    if (len(ports) != 3 or any(type(port) is not int or not 1024 < port < 65535 for port in ports)
-            or len(set(ports)) != 3):
-        raise ValueError("Specify three distinct local miner ports from 1025 to 65534")
+    if (len(ports) != count or any(type(port) is not int or not 1024 < port < 65535 for port in ports)
+            or len(set(ports)) != count):
+        raise ValueError(f"Specify {count} distinct local miner ports from 1025 to 65534")
     return ports
 
 
-def miner_inputs(source, *, all_items):
+def miner_inputs(source, *, all_items, count=3):
     """Extract the actual opened payloads from a verified Ed25519 fixture."""
     roster = {m["uid"]: m["hotkey"] for m in source["roster"]}
-    if len(source["roster"]) != 3 or set(roster) != {1, 2, 3}:
-        raise ValueError("Fixture requires three distinct miner UIDs: 1, 2, 3")
+    if (count not in (3,4) or len(source["roster"])!=count or set(roster)!=set(range(1,count+1))
+            or any(type(i) is not int for i in roster) or len(set(roster.values()))!=count):
+        raise ValueError("Fixture requires contiguous distinct miner UIDs from 1")
     reveals, gates, audit = replay_protocol(source["manifest"], roster, source["events"], verify_ed25519)
     if (any(gates.values()) or len(audit) != 2 * len(reveals)
             or any(a["reason"] not in ("committed", "revealed") for a in audit)):

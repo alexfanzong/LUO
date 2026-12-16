@@ -22,7 +22,7 @@ def load_reference(draft_path, expected_path, trusted_key):
     return bundle, reference
 
 
-def business_result(result):
+def business_result(result, baseline=None):
     """Compare economic outcomes and provenance independent of new timestamps/round IDs."""
     ledger = result["contribution_ledger"]
     task, round_id = ledger["task_id"], ledger["round_id"]
@@ -51,9 +51,21 @@ def business_result(result):
 
     knowledge = result["knowledge_ledger"]
     findings = deepcopy(knowledge["findings"])
+    historical = {}
+    if baseline and "findings" in baseline:
+        if digest(baseline) != knowledge["baseline_hash"] or baseline["task_id"] != task:
+            raise ValueError("Wrong prior knowledge snapshot")
+        historical = {item["finding_id"]: set(item["verification_ids"]) for item in baseline["findings"]}
+        if not historical.keys() <= {item["finding_id"] for item in findings}:
+            raise ValueError("Historical finding disappeared")
     for finding in findings:
-        finding["contributions"] = [list(pair) for pair in sorted(
-            references[v] for v in finding.pop("verification_ids"))]
+        prior = historical.get(finding["finding_id"], set())
+        ids = set(finding.pop("verification_ids"))
+        if not prior <= ids or not (ids - prior) <= references.keys():
+            raise ValueError("Finding contains unbound or missing verification references")
+        if prior:
+            finding["prior_verification_ids"] = sorted(prior)
+        finding["contributions"] = [list(pair) for pair in sorted(references[v] for v in ids - prior)]
     gaps = deepcopy(knowledge["unresolved_gaps"])
     for gap in gaps:
         if gap["round_id"] == round_id:
@@ -72,6 +84,8 @@ def business_result(result):
 
 
 def check_exchange(report, reference_bundle, ports):
+    from .rehearsal import local_ports
+    ports=local_ports(ports,count=len(ports))
     expected = Counter((e["received_uid"], e["message"]["phase"], e["message"]["contribution_id"])
                        for e in reference_bundle["events"])
     events = report["bundle"]["events"]
@@ -89,10 +103,33 @@ def check_exchange(report, reference_bundle, ports):
         if len(pids) != 1:
             raise ValueError("Miner changed process")
         endpoint_pids.update(pids)
-    if (len(endpoint_pids) != 3 or report["validator_pid"] in endpoint_pids
-            or {int(k):v for k,v in report["worker_exit_codes"].items()} != {1:0,2:0,3:0}
+    if (len(endpoint_pids) != len(ports) or report["validator_pid"] in endpoint_pids
+            or {int(k):v for k,v in report["worker_exit_codes"].items()} != {i:0 for i in range(1,len(ports)+1)}
             or Counter((r["uid"],r["phase"],r["contribution_id"]) for r in diagnostics) != expected):
         raise ValueError("Process, receipt or shutdown evidence incomplete")
+
+
+def ordinary_four(ledger):
+    """Positive contributions only, with no Owner destination or invented payout."""
+    from bittensor.utils.weight_utils import convert_weights_and_uids_for_emit
+    import numpy as np
+    scores={}
+    for r in ledger["miners"]:
+        uid,value=r["uid"],r["contribution_units"]
+        if (type(uid) is not int or uid in scores or uid not in (1,2,3,4)
+                or type(value) is not int or value<0 or r["round_gate"]!=1):
+            raise ValueError("Invalid miner, gate or contribution")
+        scores[uid]=value
+    if (len(scores)!=4 or type(ledger["unearned_units"]) is not int or ledger["unearned_units"]<0
+            or type(ledger["total_units"]) is not int or not sum(scores.values())
+            or sum(scores.values()) + ledger["unearned_units"] != ledger["total_units"]):
+        raise ValueError("Invalid or empty budget")
+    ids=sorted(i for i in scores if scores[i])
+    u,w=convert_weights_and_uids_for_emit(np.array(ids,dtype=np.int64),
+                                           np.array([scores[i] for i in ids],dtype=float))
+    if list(u)!=ids or len(w)!=len(ids) or any(not 0<v<=65535 for v in w):
+        raise ValueError("Weight quantization removed a recipient")
+    return list(u),list(w)
 
 
 def project(ledger, snapshot, local_roster):
@@ -141,8 +178,8 @@ def dry_run(args):
     from .roster import fetch_roster_525
     from .sr25519 import replay_report
 
-    if len(set(args.ports)) != 3 or any(not 1024 < p < 65535 for p in args.ports):
-        raise ValueError("Choose three distinct unprivileged ports in 1025..65534")
+    from .rehearsal import local_ports
+    local_ports(args.ports,count=len(args.ports))
     draft, reference = load_reference(args.draft, args.expected, args.coordinator)
     directory = args.output_dir.resolve()
     directory.mkdir(parents=True, exist_ok=False)
@@ -164,8 +201,17 @@ def dry_run(args):
         check_exchange(actual, draft, args.ports)
         if actual.get("fixture", {}).get("source_bundle_digest") != digest(draft):
             raise ValueError("Local receipt package did not bind the selected draft")
-        if business_result(result) != business_result(reference):
+        if business_result(result, draft["baseline"]) != business_result(reference, draft["baseline"]):
             raise ValueError("OUSG findings, gaps, decisions or settlement differ from draft")
+        if len(args.ports)==4:
+            uids,values=ordinary_four(result["contribution_ledger"])
+            summary={"mode":"offline-four","netuid":525,"coordinator_public":live_key,
+                     "source_digest":digest(draft),"business_digest":digest(business_result(result,draft["baseline"])),
+                     "ports":args.ports,"http_count":len(actual["responses"]),"scores":actual["scores"],
+                     "unearned":actual["unearned"],"ordinary":{"uids":uids,"weights":values},
+                     "live_roster_verified":False,"submitted_weights":None,"consensus":None,"incentive":None}
+            save(directory/"summary.json",summary)
+            return summary
         phase = "finalized_testnet_roster"
         snapshot = fetch_roster_525(metadata_cache=args.metadata_cache)
         save(directory/"metagraph-525.json",snapshot)
@@ -179,8 +225,8 @@ def dry_run(args):
                    "draft_coordinator_public":args.coordinator,"source_draft_digest":digest(draft),
                    "source_file_sha256":hashlib.sha256(args.draft.read_bytes()).hexdigest(),
                    "expected_file_sha256":hashlib.sha256(args.expected.read_bytes()).hexdigest(),
-                   "reference_business_digest":digest(business_result(reference)),
-                   "observed_business_digest":digest(business_result(result)),
+                   "reference_business_digest":digest(business_result(reference, draft["baseline"])),
+                   "observed_business_digest":digest(business_result(result, draft["baseline"])),
                    "local_round_id":actual["round_id"],"local_result_digest":digest(result),
                    "applications":[{"uid":x["uid"],"score":x["application_units"]} for x in preview["mapping"]],
                    "unearned":preview["unearned_units"],"http_count":len(actual["responses"]),

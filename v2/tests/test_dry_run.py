@@ -47,3 +47,23 @@ class PreviewTests(unittest.TestCase):
                     broken["roster"][1]["belongs_to_subnet_owner"]=False
                 with self.assertRaises(ValueError):
                     project(ledger,broken,self.bundle["roster"])
+
+    def test_cross_round_comparison_pins_historical_verifications(self):
+        from luo_v2_core.protocol import digest
+        from test_offline_round import Bench, claim
+        bench = Bench()
+        first = bench.run(bench.bundle([(1, claim("us"))]))["knowledge_ledger"]
+        second = bench.run(bench.bundle([(2, claim("again"))], first))
+        stable = business_result(second, first)
+        self.assertEqual(stable["findings"][0]["prior_verification_ids"],
+                         first["findings"][0]["verification_ids"])
+        self.assertEqual(stable["findings"][0]["contributions"], [])
+        changed = copy.deepcopy(first)
+        changed["findings"][0]["proposition"] = "changed"
+        with self.assertRaisesRegex(ValueError, "Wrong prior"):
+            business_result(second, changed)
+        ledger = second["knowledge_ledger"]
+        ledger["findings"][0]["verification_ids"] = ["unknown"]
+        second["map_packet"]["ledger_hash"] = digest(ledger)
+        with self.assertRaisesRegex(ValueError, "unbound or missing"):
+            business_result(second, first)

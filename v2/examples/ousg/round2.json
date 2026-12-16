@@ -1,0 +1,204 @@
+{
+  "manifest": {
+    "baseline_hash": "524ccbcbc26b5425ff30958559fb0f4e6f063a3c75c40e053d200331214014b1",
+    "budget_weights": {
+      "confirmation_cap_units": 5,
+      "group_caps": [
+        {
+          "condition_group_id": "us-qp-allowlist-gate",
+          "units": 80
+        }
+      ],
+      "total_units": 100,
+      "upgrade_reserve_units": 15
+    },
+    "known_issues": [],
+    "policy_version": "equal-cap-1",
+    "round_id": "sim-d-d-only-upgrade",
+    "source_manifest": [
+      {
+        "authority": "official",
+        "sha256": "ab02c5627730d55199384ecd5f66ce8450e1a9bd67f7b9e720a301dce76221c3",
+        "source_id": "us-sec-17cfr-230-506c"
+      },
+      {
+        "authority": "official",
+        "sha256": "163fc6a8d26e6f353d43a3a1f0d45210169e6f6a58c44189bbbcb52b623be51c",
+        "source_id": "hk-sfc-circular-26ec23"
+      },
+      {
+        "authority": "official",
+        "sha256": "7a4f416b13155ce388b7ec79288b30dc74d1545958acc9fe3614cf0e68d34e93",
+        "source_id": "ondo-ousg-official-docs"
+      },
+      {
+        "authority": "secondary",
+        "sha256": "509fb7f8f7a8b25ecfb3401e03e333c80c4057565a3cef022fec8b2b85f22d56",
+        "source_id": "secondary-market-blog"
+      },
+      {
+        "authority": "official",
+        "sha256": "f803ffd8444356c5bf25a7dfa0c19b6e9f1cc1485a3afdd60767613a1b8346e0",
+        "source_id": "ondo-spotlight-2024-03-01"
+      }
+    ],
+    "task_id": "ousg-cross-border-v2"
+  },
+  "reviews": [
+    {
+      "contribution": {
+        "contribution_id": "bench-1-repeat-us-gate",
+        "proposition": "OUSG investment and transfers are restricted to onboarded Qualified-Access participants who satisfy Rule 506(c) verified accredited-investor and Section 2(a)(51) qualified-purchaser requirements; open US retail distribution is not permitted.",
+        "source_refs": [
+          "ondo-ousg-official-docs",
+          "us-sec-17cfr-230-506c"
+        ],
+        "target_claim_id": "ousg-retail-access"
+      },
+      "finding": {
+        "budget_pool": "group",
+        "condition_group_id": "us-qp-allowlist-gate",
+        "finding_id": "us-qp-and-onboarded-transfer-gate",
+        "value_kind": "discovery"
+      },
+      "uid": 1,
+      "verification": {
+        "attribution_share": 0,
+        "condition_group_id": "us-qp-allowlist-gate",
+        "contribution_id": "bench-1-repeat-us-gate",
+        "gate_reasons": [],
+        "missing_evidence": [],
+        "outcome": "accepted",
+        "reasons": [
+          "Claim and frozen evidence match a reviewed rubric entry."
+        ],
+        "round_id": "sim-d-d-only-upgrade",
+        "schema_version": "luo.verification.v2",
+        "source_status": "verified",
+        "support_relation": "supports",
+        "task_id": "ousg-cross-border-v2",
+        "value_kind": "discovery",
+        "verification_id": "v-8a37fdc6531f44358e85d55dae03b17e4a232958bbfd3141e57b5b2a27c40745",
+        "verification_tier": "semantic_reviewed"
+      }
+    },
+    {
+      "contribution": {
+        "contribution_id": "bench-2-repeat-us-gate",
+        "proposition": "OUSG investment and transfers are restricted to onboarded Qualified-Access participants who satisfy Rule 506(c) verified accredited-investor and Section 2(a)(51) qualified-purchaser requirements; open US retail distribution is not permitted.",
+        "source_refs": [
+          "ondo-ousg-official-docs",
+          "us-sec-17cfr-230-506c"
+        ],
+        "target_claim_id": "ousg-retail-access"
+      },
+      "finding": {
+        "budget_pool": "group",
+        "condition_group_id": "us-qp-allowlist-gate",
+        "finding_id": "us-qp-and-onboarded-transfer-gate",
+        "value_kind": "discovery"
+      },
+      "uid": 2,
+      "verification": {
+        "attribution_share": 0,
+        "condition_group_id": "us-qp-allowlist-gate",
+        "contribution_id": "bench-2-repeat-us-gate",
+        "gate_reasons": [],
+        "missing_evidence": [],
+        "outcome": "accepted",
+        "reasons": [
+          "Claim and frozen evidence match a reviewed rubric entry."
+        ],
+        "round_id": "sim-d-d-only-upgrade",
+        "schema_version": "luo.verification.v2",
+        "source_status": "verified",
+        "support_relation": "supports",
+        "task_id": "ousg-cross-border-v2",
+        "value_kind": "discovery",
+        "verification_id": "v-203a162b3fbbe2cbd371343771f93c4658639edbe3e719b5e9b7b4038fbcd2e0",
+        "verification_tier": "semantic_reviewed"
+      }
+    },
+    {
+      "contribution": {
+        "contribution_id": "bench-3-commissioned-us-check",
+        "proposition": "OUSG investment and transfers are restricted to onboarded Qualified-Access participants who satisfy Rule 506(c) verified accredited-investor and Section 2(a)(51) qualified-purchaser requirements; open US retail distribution is not permitted.",
+        "source_refs": [
+          "ondo-ousg-official-docs",
+          "us-sec-17cfr-230-506c"
+        ],
+        "target_claim_id": "ousg-retail-access"
+      },
+      "finding": {
+        "budget_pool": "confirmation",
+        "condition_group_id": "us-qp-allowlist-gate",
+        "finding_id": "us-qp-and-onboarded-transfer-gate",
+        "value_kind": "confirmation"
+      },
+      "uid": 3,
+      "verification": {
+        "attribution_share": 0,
+        "condition_group_id": "us-qp-allowlist-gate",
+        "contribution_id": "bench-3-commissioned-us-check",
+        "gate_reasons": [],
+        "missing_evidence": [],
+        "outcome": "accepted",
+        "reasons": [
+          "Claim and frozen evidence match a reviewed rubric entry."
+        ],
+        "round_id": "sim-d-d-only-upgrade",
+        "schema_version": "luo.verification.v2",
+        "source_status": "verified",
+        "support_relation": "supports",
+        "task_id": "ousg-cross-border-v2",
+        "value_kind": "confirmation",
+        "verification_id": "v-244696f05dbc01040ee69111d041219fc60ec47c3c72112a2215e5cd5c6f1316",
+        "verification_tier": "semantic_reviewed"
+      }
+    },
+    {
+      "contribution": {
+        "contribution_id": "bench-4-transfer-evidence",
+        "proposition": "OUSG investment and transfers are restricted to onboarded Qualified-Access participants who satisfy Rule 506(c) verified accredited-investor and Section 2(a)(51) qualified-purchaser requirements; open US retail distribution is not permitted.",
+        "source_refs": [
+          "ondo-ousg-official-docs",
+          "ondo-spotlight-2024-03-01",
+          "us-sec-17cfr-230-506c"
+        ],
+        "target_claim_id": "ousg-retail-access"
+      },
+      "finding": {
+        "budget_pool": "upgrade_reserve",
+        "condition_group_id": "us-qp-allowlist-gate",
+        "finding_id": "us-qp-and-onboarded-transfer-gate",
+        "value_kind": "evidence_upgrade"
+      },
+      "uid": 4,
+      "verification": {
+        "attribution_share": 0,
+        "condition_group_id": "us-qp-allowlist-gate",
+        "contribution_id": "bench-4-transfer-evidence",
+        "gate_reasons": [],
+        "missing_evidence": [],
+        "outcome": "accepted",
+        "reasons": [
+          "Claim and frozen evidence match a reviewed rubric entry."
+        ],
+        "round_id": "sim-d-d-only-upgrade",
+        "schema_version": "luo.verification.v2",
+        "source_status": "verified",
+        "support_relation": "supports",
+        "task_id": "ousg-cross-border-v2",
+        "value_kind": "evidence_upgrade",
+        "verification_id": "v-1322d9adac343fe5a7682023a8cc2ad5b6af2c8dfd1afd634fde74ec6ca45329",
+        "verification_tier": "semantic_reviewed"
+      }
+    }
+  ],
+  "uids": [
+    1,
+    2,
+    3,
+    4
+  ]
+}

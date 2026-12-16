@@ -1,0 +1,1041 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "exceptions": [],
+        "facts": [
+          "monthly"
+        ],
+        "missing": [],
+        "outcomes": [
+          "duplicate"
+        ],
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "unearned": 100
+      },
+      "checks": {
+        "分数有凭证": true,
+        "名单及资格": true,
+        "地图与账本一致": true,
+        "旧账未改且锚定": true,
+        "非有效项无分": true,
+        "预期与实际一致": true,
+        "预算守恒": true
+      },
+      "evidence": {
+        "contribution_ledger": {
+          "ledger_id": "c-029aa3eb116e1efa2aa1b84855467d7a8e19a6e31848e946e86b45bb053a38b8",
+          "miners": [
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 1
+            },
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 2
+            },
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 3
+            }
+          ],
+          "policy_version": "equal-cap-1",
+          "round_id": "case-1",
+          "schema_version": "luo.contribution_ledger.v2",
+          "task_id": "task",
+          "total_units": 100,
+          "unearned_units": 100
+        },
+        "knowledge_ledger": {
+          "baseline_hash": "efc0af5d09dbf077e2201b4d4ebfa98a005b8e1fb75edc59f723fc2540a66c19",
+          "divergence_branches": [],
+          "findings": [
+            {
+              "condition_group_id": "reports",
+              "finding_id": "monthly",
+              "proposition": "Monthly reporting.",
+              "source_refs": [
+                "rule"
+              ],
+              "target_claim_id": "monthly",
+              "verification_ids": [
+                "v-c9cb55aa0dc9a4531ec6887c13a739dc1a76ac43879cccf9548d48de61a77242"
+              ]
+            }
+          ],
+          "ledger_id": "k-029aa3eb116e1efa2aa1b84855467d7a8e19a6e31848e946e86b45bb053a38b8",
+          "round_id": "case-1",
+          "schema_version": "luo.knowledge_ledger.v2",
+          "task_id": "task",
+          "unresolved_gaps": []
+        },
+        "map_packet": {
+          "accepted_findings": [
+            "monthly"
+          ],
+          "divergence_branches": [],
+          "downstream_constraints": [],
+          "ledger_hash": "027ca00c36c5d7b167d57a66cf581197575e567446b6b7e82d2f9d85001b9d99",
+          "packet_id": "p-029aa3eb116e1efa2aa1b84855467d7a8e19a6e31848e946e86b45bb053a38b8",
+          "round_id": "case-1",
+          "schema_version": "luo.map_packet.v2",
+          "task_id": "task",
+          "unresolved_gaps": []
+        },
+        "verifications": [
+          {
+            "attribution_share": 0,
+            "condition_group_id": "reports",
+            "contribution_id": "restated-1",
+            "gate_reasons": [],
+            "missing_evidence": [],
+            "outcome": "duplicate",
+            "reasons": [
+              "Condition already settled in the frozen baseline."
+            ],
+            "round_id": "case-1",
+            "schema_version": "luo.verification.v2",
+            "source_status": "verified",
+            "support_relation": "supports",
+            "task_id": "task",
+            "value_kind": null,
+            "verification_id": "v-c01929927f64ac36d121b7797016edd2f5ba01cd9af1e716693c620c929e1444",
+            "verification_tier": "semantic_reviewed"
+          }
+        ]
+      },
+      "expected": {
+        "exceptions": [],
+        "facts": [
+          "monthly"
+        ],
+        "missing": [],
+        "outcomes": [
+          "duplicate"
+        ],
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "unearned": 100
+      },
+      "fixture": [
+        [
+          2,
+          "restated"
+        ]
+      ],
+      "id": 1,
+      "ledger_hash": "027ca00c36c5d7b167d57a66cf581197575e567446b6b7e82d2f9d85001b9d99",
+      "passed": true,
+      "scene": "上一轮已记入月报义务，本轮换句话再交。",
+      "source": "test_settlement.py:47",
+      "test": "test_previous_is_pinned_and_not_mutated",
+      "title": "跨轮重复"
+    },
+    {
+      "actual": {
+        "exceptions": [
+          "waiver"
+        ],
+        "facts": [
+          "monthly",
+          "waiver"
+        ],
+        "missing": [],
+        "outcomes": [
+          "accepted"
+        ],
+        "scores": [
+          0,
+          0,
+          15
+        ],
+        "unearned": 85
+      },
+      "checks": {
+        "例外与来源": true,
+        "分数有凭证": true,
+        "名单及资格": true,
+        "地图与账本一致": true,
+        "旧账未改且锚定": true,
+        "非有效项无分": true,
+        "预期与实际一致": true,
+        "预算守恒": true
+      },
+      "evidence": {
+        "contribution_ledger": {
+          "ledger_id": "c-688e8038845251a41c920137522d14ad6cdd3b17e0daed98b9073d179e48133b",
+          "miners": [
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 1
+            },
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 2
+            },
+            {
+              "contribution_units": 15,
+              "credits": [
+                {
+                  "budget_pool": "upgrade_reserve",
+                  "condition_group_id": "reports",
+                  "units": 15,
+                  "value_kind": "discovery",
+                  "verification_id": "v-202b6a15f7d9d87d5299c4bf1294164880b274442eb3781abf511ce181b6a926"
+                }
+              ],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 3
+            }
+          ],
+          "policy_version": "equal-cap-1",
+          "round_id": "case-2",
+          "schema_version": "luo.contribution_ledger.v2",
+          "task_id": "task",
+          "total_units": 100,
+          "unearned_units": 85
+        },
+        "knowledge_ledger": {
+          "baseline_hash": "efc0af5d09dbf077e2201b4d4ebfa98a005b8e1fb75edc59f723fc2540a66c19",
+          "divergence_branches": [
+            {
+              "condition": "Waiver",
+              "finding_ids": [
+                "waiver"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "condition_group_id": "reports",
+              "finding_id": "monthly",
+              "proposition": "Monthly reporting.",
+              "source_refs": [
+                "rule"
+              ],
+              "target_claim_id": "monthly",
+              "verification_ids": [
+                "v-c9cb55aa0dc9a4531ec6887c13a739dc1a76ac43879cccf9548d48de61a77242"
+              ]
+            },
+            {
+              "condition_group_id": "reports",
+              "finding_id": "waiver",
+              "proposition": "A waiver changes frequency.",
+              "source_refs": [
+                "rule"
+              ],
+              "target_claim_id": "monthly",
+              "verification_ids": [
+                "v-202b6a15f7d9d87d5299c4bf1294164880b274442eb3781abf511ce181b6a926"
+              ]
+            }
+          ],
+          "ledger_id": "k-688e8038845251a41c920137522d14ad6cdd3b17e0daed98b9073d179e48133b",
+          "round_id": "case-2",
+          "schema_version": "luo.knowledge_ledger.v2",
+          "task_id": "task",
+          "unresolved_gaps": []
+        },
+        "map_packet": {
+          "accepted_findings": [
+            "monthly",
+            "waiver"
+          ],
+          "divergence_branches": [
+            {
+              "condition": "Waiver",
+              "finding_ids": [
+                "waiver"
+              ]
+            }
+          ],
+          "downstream_constraints": [],
+          "ledger_hash": "9bddc322a39a48847df6941c1f39bd3a66bca11d95871a5f741fec538ee21ded",
+          "packet_id": "p-688e8038845251a41c920137522d14ad6cdd3b17e0daed98b9073d179e48133b",
+          "round_id": "case-2",
+          "schema_version": "luo.map_packet.v2",
+          "task_id": "task",
+          "unresolved_gaps": []
+        },
+        "verifications": [
+          {
+            "attribution_share": 1.0,
+            "condition_group_id": "reports",
+            "contribution_id": "exception-1",
+            "gate_reasons": [],
+            "missing_evidence": [],
+            "outcome": "accepted",
+            "reasons": [
+              "Claim and frozen evidence match a reviewed rubric entry."
+            ],
+            "round_id": "case-2",
+            "schema_version": "luo.verification.v2",
+            "source_status": "verified",
+            "support_relation": "conditional",
+            "task_id": "task",
+            "value_kind": "discovery",
+            "verification_id": "v-202b6a15f7d9d87d5299c4bf1294164880b274442eb3781abf511ce181b6a926",
+            "verification_tier": "semantic_reviewed"
+          }
+        ]
+      },
+      "expected": {
+        "exceptions": [
+          "waiver"
+        ],
+        "facts": [
+          "monthly",
+          "waiver"
+        ],
+        "missing": [],
+        "outcomes": [
+          "accepted"
+        ],
+        "scores": [
+          0,
+          0,
+          15
+        ],
+        "unearned": 85
+      },
+      "fixture": [
+        [
+          3,
+          "exception"
+        ]
+      ],
+      "id": 2,
+      "ledger_hash": "9bddc322a39a48847df6941c1f39bd3a66bca11d95871a5f741fec538ee21ded",
+      "passed": true,
+      "scene": "在已知月报义务上补充豁免允许季报的原文。",
+      "source": "test_settlement.py:71",
+      "test": "test_known_issue_and_new_exception",
+      "title": "补充例外"
+    },
+    {
+      "actual": {
+        "exceptions": [],
+        "facts": [],
+        "missing": [],
+        "outcomes": [
+          "rejected"
+        ],
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "unearned": 100
+      },
+      "checks": {
+        "分数有凭证": true,
+        "同人另一条有效提交仍获分": true,
+        "名单及资格": true,
+        "地图与账本一致": true,
+        "失实只拒单项": true,
+        "非有效项无分": true,
+        "预期与实际一致": true,
+        "预算守恒": true
+      },
+      "evidence": {
+        "contribution_ledger": {
+          "ledger_id": "c-b6572cdde8741dad8196e36e419e262ff925bae234f49d4c55856389d17af23e",
+          "miners": [
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 1
+            },
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 2
+            },
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 3
+            }
+          ],
+          "policy_version": "equal-cap-1",
+          "round_id": "case-3",
+          "schema_version": "luo.contribution_ledger.v2",
+          "task_id": "task",
+          "total_units": 100,
+          "unearned_units": 100
+        },
+        "knowledge_ledger": {
+          "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+          "divergence_branches": [],
+          "findings": [],
+          "ledger_id": "k-b6572cdde8741dad8196e36e419e262ff925bae234f49d4c55856389d17af23e",
+          "round_id": "case-3",
+          "schema_version": "luo.knowledge_ledger.v2",
+          "task_id": "task",
+          "unresolved_gaps": []
+        },
+        "map_packet": {
+          "accepted_findings": [],
+          "divergence_branches": [],
+          "downstream_constraints": [],
+          "ledger_hash": "969a5d61ef1b88ed0891329726cbcedc4a3b1dda63fcd38c26bfc848f3f94631",
+          "packet_id": "p-b6572cdde8741dad8196e36e419e262ff925bae234f49d4c55856389d17af23e",
+          "round_id": "case-3",
+          "schema_version": "luo.map_packet.v2",
+          "task_id": "task",
+          "unresolved_gaps": []
+        },
+        "verifications": [
+          {
+            "attribution_share": 0,
+            "condition_group_id": null,
+            "contribution_id": "false-1",
+            "gate_reasons": [],
+            "missing_evidence": [],
+            "outcome": "rejected",
+            "reasons": [
+              "Exact quotation absent at rule / line:1."
+            ],
+            "round_id": "case-3",
+            "schema_version": "luo.verification.v2",
+            "source_status": "false_citation",
+            "support_relation": "unchecked",
+            "task_id": "task",
+            "value_kind": null,
+            "verification_id": "v-ea4183c439f015ccc16ad5c9ad88640177d90939c26fb358befe1147b5e49cec",
+            "verification_tier": "mechanical"
+          }
+        ]
+      },
+      "expected": {
+        "exceptions": [],
+        "facts": [],
+        "missing": [],
+        "outcomes": [
+          "rejected"
+        ],
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "unearned": 100
+      },
+      "fixture": [
+        [
+          1,
+          "false"
+        ]
+      ],
+      "id": 3,
+      "ledger_hash": "969a5d61ef1b88ed0891329726cbcedc4a3b1dda63fcd38c26bfc848f3f94631",
+      "passed": true,
+      "scene": "引用第一行中不存在的句子。",
+      "source": "test_review.py:59",
+      "test": "test_mismatched_quote_or_known_line_is_false",
+      "title": "伪造引文"
+    },
+    {
+      "actual": {
+        "exceptions": [],
+        "facts": [],
+        "missing": [
+          2
+        ],
+        "outcomes": [
+          "pending_evidence"
+        ],
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "unearned": 100
+      },
+      "checks": {
+        "分数有凭证": true,
+        "名单及资格": true,
+        "地图与账本一致": true,
+        "待补项可追溯": true,
+        "非有效项无分": true,
+        "预期与实际一致": true,
+        "预算守恒": true
+      },
+      "evidence": {
+        "contribution_ledger": {
+          "ledger_id": "c-c7e5b46b8afe94773da124af9772f406eeb0a869e354ac8071c89aef00a15c17",
+          "miners": [
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 1
+            },
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 2
+            },
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 3
+            }
+          ],
+          "policy_version": "equal-cap-1",
+          "round_id": "case-4",
+          "schema_version": "luo.contribution_ledger.v2",
+          "task_id": "task",
+          "total_units": 100,
+          "unearned_units": 100
+        },
+        "knowledge_ledger": {
+          "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+          "divergence_branches": [],
+          "findings": [],
+          "ledger_id": "k-c7e5b46b8afe94773da124af9772f406eeb0a869e354ac8071c89aef00a15c17",
+          "round_id": "case-4",
+          "schema_version": "luo.knowledge_ledger.v2",
+          "task_id": "task",
+          "unresolved_gaps": [
+            {
+              "contribution_id": "weak-1",
+              "missing_evidence": [
+                "Supply an official frozen passage and its exact locator."
+              ],
+              "round_id": "case-4",
+              "uid": 2
+            }
+          ]
+        },
+        "map_packet": {
+          "accepted_findings": [],
+          "divergence_branches": [],
+          "downstream_constraints": [],
+          "ledger_hash": "7b08b14049d7d4f7555910717425ecc8c491aae83c9582a564da84947ca64591",
+          "packet_id": "p-c7e5b46b8afe94773da124af9772f406eeb0a869e354ac8071c89aef00a15c17",
+          "round_id": "case-4",
+          "schema_version": "luo.map_packet.v2",
+          "task_id": "task",
+          "unresolved_gaps": [
+            {
+              "contribution_id": "weak-1",
+              "missing_evidence": [
+                "Supply an official frozen passage and its exact locator."
+              ],
+              "round_id": "case-4",
+              "uid": 2
+            }
+          ]
+        },
+        "verifications": [
+          {
+            "attribution_share": 0,
+            "condition_group_id": null,
+            "contribution_id": "weak-1",
+            "gate_reasons": [],
+            "missing_evidence": [
+              "Supply an official frozen passage and its exact locator."
+            ],
+            "outcome": "pending_evidence",
+            "reasons": [
+              "Verification needs additional evidence."
+            ],
+            "round_id": "case-4",
+            "schema_version": "luo.verification.v2",
+            "source_status": "insufficient",
+            "support_relation": "unresolved",
+            "task_id": "task",
+            "value_kind": null,
+            "verification_id": "v-9ab84d44dceb07a066b972ca0b90ebac112d6a38f15658d6c661a9c5df1b5f73",
+            "verification_tier": "unresolved"
+          }
+        ]
+      },
+      "expected": {
+        "exceptions": [],
+        "facts": [],
+        "missing": [
+          2
+        ],
+        "outcomes": [
+          "pending_evidence"
+        ],
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "unearned": 100
+      },
+      "fixture": [
+        [
+          2,
+          "weak"
+        ]
+      ],
+      "id": 4,
+      "ledger_hash": "7b08b14049d7d4f7555910717425ecc8c491aae83c9582a564da84947ca64591",
+      "passed": true,
+      "scene": "仅有二手转述，缺少可核验的原始材料。",
+      "source": "test_review.py:68",
+      "test": "test_missing_material_and_secondary_only_stay_pending",
+      "title": "证据不足"
+    },
+    {
+      "actual": {
+        "exceptions": [],
+        "facts": [
+          "monthly"
+        ],
+        "missing": [],
+        "outcomes": [
+          "accepted",
+          "accepted",
+          "duplicate"
+        ],
+        "scores": [
+          40,
+          40,
+          0
+        ],
+        "unearned": 20
+      },
+      "checks": {
+        "两人各一次": true,
+        "分数有凭证": true,
+        "名单及资格": true,
+        "地图与账本一致": true,
+        "非有效项无分": true,
+        "预期与实际一致": true,
+        "预算守恒": true
+      },
+      "evidence": {
+        "contribution_ledger": {
+          "ledger_id": "c-1e5e067472842fa7221cfb0ec9134d2435919d5a8070fb1ee5dfe254aa6caf27",
+          "miners": [
+            {
+              "contribution_units": 40,
+              "credits": [
+                {
+                  "budget_pool": "group",
+                  "condition_group_id": "reports",
+                  "units": 40,
+                  "value_kind": "discovery",
+                  "verification_id": "v-3679c721edc94f1c4a754c028dcd764ff3d854a712ae4212170e67b134c140fc"
+                }
+              ],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 1
+            },
+            {
+              "contribution_units": 40,
+              "credits": [
+                {
+                  "budget_pool": "group",
+                  "condition_group_id": "reports",
+                  "units": 40,
+                  "value_kind": "discovery",
+                  "verification_id": "v-e7ae491c7cac4a6a84d81ebdc4eaf31b266c3435849e26002157645ff3741dc5"
+                }
+              ],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 2
+            },
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 3
+            }
+          ],
+          "policy_version": "equal-cap-1",
+          "round_id": "case-5",
+          "schema_version": "luo.contribution_ledger.v2",
+          "task_id": "task",
+          "total_units": 100,
+          "unearned_units": 20
+        },
+        "knowledge_ledger": {
+          "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+          "divergence_branches": [],
+          "findings": [
+            {
+              "condition_group_id": "reports",
+              "finding_id": "monthly",
+              "proposition": "File a report every month.",
+              "source_refs": [
+                "rule"
+              ],
+              "target_claim_id": "monthly",
+              "verification_ids": [
+                "v-3679c721edc94f1c4a754c028dcd764ff3d854a712ae4212170e67b134c140fc",
+                "v-e7ae491c7cac4a6a84d81ebdc4eaf31b266c3435849e26002157645ff3741dc5"
+              ]
+            }
+          ],
+          "ledger_id": "k-1e5e067472842fa7221cfb0ec9134d2435919d5a8070fb1ee5dfe254aa6caf27",
+          "round_id": "case-5",
+          "schema_version": "luo.knowledge_ledger.v2",
+          "task_id": "task",
+          "unresolved_gaps": []
+        },
+        "map_packet": {
+          "accepted_findings": [
+            "monthly"
+          ],
+          "divergence_branches": [],
+          "downstream_constraints": [],
+          "ledger_hash": "76e473e28a631aa79cfde79e8b8dbffb32d811bfe186aedf94165d9d70dfdabb",
+          "packet_id": "p-1e5e067472842fa7221cfb0ec9134d2435919d5a8070fb1ee5dfe254aa6caf27",
+          "round_id": "case-5",
+          "schema_version": "luo.map_packet.v2",
+          "task_id": "task",
+          "unresolved_gaps": []
+        },
+        "verifications": [
+          {
+            "attribution_share": 0.5,
+            "condition_group_id": "reports",
+            "contribution_id": "restated-2",
+            "gate_reasons": [],
+            "missing_evidence": [],
+            "outcome": "accepted",
+            "reasons": [
+              "Claim and frozen evidence match a reviewed rubric entry."
+            ],
+            "round_id": "case-5",
+            "schema_version": "luo.verification.v2",
+            "source_status": "verified",
+            "support_relation": "supports",
+            "task_id": "task",
+            "value_kind": "discovery",
+            "verification_id": "v-3679c721edc94f1c4a754c028dcd764ff3d854a712ae4212170e67b134c140fc",
+            "verification_tier": "semantic_reviewed"
+          },
+          {
+            "attribution_share": 0,
+            "condition_group_id": "reports",
+            "contribution_id": "monthly-1",
+            "gate_reasons": [],
+            "missing_evidence": [],
+            "outcome": "duplicate",
+            "reasons": [
+              "Same UID already supplied this finding in this round."
+            ],
+            "round_id": "case-5",
+            "schema_version": "luo.verification.v2",
+            "source_status": "verified",
+            "support_relation": "supports",
+            "task_id": "task",
+            "value_kind": null,
+            "verification_id": "v-65d2c00b93956e246e6aa6c8b91531265479408cd7282c0b09668a32f212e055",
+            "verification_tier": "semantic_reviewed"
+          },
+          {
+            "attribution_share": 0.5,
+            "condition_group_id": "reports",
+            "contribution_id": "monthly-3",
+            "gate_reasons": [],
+            "missing_evidence": [],
+            "outcome": "accepted",
+            "reasons": [
+              "Claim and frozen evidence match a reviewed rubric entry."
+            ],
+            "round_id": "case-5",
+            "schema_version": "luo.verification.v2",
+            "source_status": "verified",
+            "support_relation": "supports",
+            "task_id": "task",
+            "value_kind": "discovery",
+            "verification_id": "v-e7ae491c7cac4a6a84d81ebdc4eaf31b266c3435849e26002157645ff3741dc5",
+            "verification_tier": "semantic_reviewed"
+          }
+        ]
+      },
+      "expected": {
+        "exceptions": [],
+        "facts": [
+          "monthly"
+        ],
+        "missing": [],
+        "outcomes": [
+          "accepted",
+          "accepted",
+          "duplicate"
+        ],
+        "scores": [
+          40,
+          40,
+          0
+        ],
+        "unearned": 20
+      },
+      "fixture": [
+        [
+          1,
+          "monthly"
+        ],
+        [
+          1,
+          "restated"
+        ],
+        [
+          2,
+          "monthly"
+        ]
+      ],
+      "id": 5,
+      "ledger_hash": "76e473e28a631aa79cfde79e8b8dbffb32d811bfe186aedf94165d9d70dfdabb",
+      "passed": true,
+      "scene": "甲报两次，乙报一次，三条指向同一月报义务。",
+      "source": "test_settlement.py:39",
+      "test": "test_alias_and_same_round_independent_uids",
+      "title": "同轮重复共享封顶"
+    },
+    {
+      "actual": {
+        "exceptions": [],
+        "facts": [],
+        "missing": [
+          2
+        ],
+        "outcomes": [
+          "pending_evidence",
+          "rejected",
+          "rejected"
+        ],
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "unearned": 100
+      },
+      "checks": {
+        "分数有凭证": true,
+        "名单及资格": true,
+        "地图与账本一致": true,
+        "失实只拒单项": true,
+        "待补项可追溯": true,
+        "非有效项无分": true,
+        "预期与实际一致": true,
+        "预算守恒": true
+      },
+      "evidence": {
+        "contribution_ledger": {
+          "ledger_id": "c-fc7bf93edb12e914e30859f433a762297a56d975409adba62ee9d8f21b975e76",
+          "miners": [
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 1
+            },
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 2
+            },
+            {
+              "contribution_units": 0,
+              "credits": [],
+              "gate_reasons": [],
+              "round_gate": 1,
+              "uid": 3
+            }
+          ],
+          "policy_version": "equal-cap-1",
+          "round_id": "case-6",
+          "schema_version": "luo.contribution_ledger.v2",
+          "task_id": "task",
+          "total_units": 100,
+          "unearned_units": 100
+        },
+        "knowledge_ledger": {
+          "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+          "divergence_branches": [],
+          "findings": [],
+          "ledger_id": "k-fc7bf93edb12e914e30859f433a762297a56d975409adba62ee9d8f21b975e76",
+          "round_id": "case-6",
+          "schema_version": "luo.knowledge_ledger.v2",
+          "task_id": "task",
+          "unresolved_gaps": [
+            {
+              "contribution_id": "weak-2",
+              "missing_evidence": [
+                "Supply an official frozen passage and its exact locator."
+              ],
+              "round_id": "case-6",
+              "uid": 2
+            }
+          ]
+        },
+        "map_packet": {
+          "accepted_findings": [],
+          "divergence_branches": [],
+          "downstream_constraints": [],
+          "ledger_hash": "7d3521719f43726fb7dde716df819f67261ab24d661e00c282aea693ad217e03",
+          "packet_id": "p-fc7bf93edb12e914e30859f433a762297a56d975409adba62ee9d8f21b975e76",
+          "round_id": "case-6",
+          "schema_version": "luo.map_packet.v2",
+          "task_id": "task",
+          "unresolved_gaps": [
+            {
+              "contribution_id": "weak-2",
+              "missing_evidence": [
+                "Supply an official frozen passage and its exact locator."
+              ],
+              "round_id": "case-6",
+              "uid": 2
+            }
+          ]
+        },
+        "verifications": [
+          {
+            "attribution_share": 0,
+            "condition_group_id": null,
+            "contribution_id": "weak-2",
+            "gate_reasons": [],
+            "missing_evidence": [
+              "Supply an official frozen passage and its exact locator."
+            ],
+            "outcome": "pending_evidence",
+            "reasons": [
+              "Verification needs additional evidence."
+            ],
+            "round_id": "case-6",
+            "schema_version": "luo.verification.v2",
+            "source_status": "insufficient",
+            "support_relation": "unresolved",
+            "task_id": "task",
+            "value_kind": null,
+            "verification_id": "v-20a611e0ac6adc79ad8d57b0ebbb417a27ac080a97441eba3b6b997fe77094f4",
+            "verification_tier": "unresolved"
+          },
+          {
+            "attribution_share": 0,
+            "condition_group_id": null,
+            "contribution_id": "false-1",
+            "gate_reasons": [],
+            "missing_evidence": [],
+            "outcome": "rejected",
+            "reasons": [
+              "Exact quotation absent at rule / line:1."
+            ],
+            "round_id": "case-6",
+            "schema_version": "luo.verification.v2",
+            "source_status": "false_citation",
+            "support_relation": "unchecked",
+            "task_id": "task",
+            "value_kind": null,
+            "verification_id": "v-9fe6ea2fc49cf13917af90ed77a2d5de2df962fdce428db7a1b618b16edcd191",
+            "verification_tier": "mechanical"
+          },
+          {
+            "attribution_share": 0,
+            "condition_group_id": null,
+            "contribution_id": "false-3",
+            "gate_reasons": [],
+            "missing_evidence": [],
+            "outcome": "rejected",
+            "reasons": [
+              "Exact quotation absent at rule / line:1."
+            ],
+            "round_id": "case-6",
+            "schema_version": "luo.verification.v2",
+            "source_status": "false_citation",
+            "support_relation": "unchecked",
+            "task_id": "task",
+            "value_kind": null,
+            "verification_id": "v-f1b0aa98fd9a868e74e65c39141d07cec0604f541e811451dc76db0e608785e7",
+            "verification_tier": "mechanical"
+          }
+        ]
+      },
+      "expected": {
+        "exceptions": [],
+        "facts": [],
+        "missing": [
+          2
+        ],
+        "outcomes": [
+          "pending_evidence",
+          "rejected",
+          "rejected"
+        ],
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "unearned": 100
+      },
+      "fixture": [
+        [
+          1,
+          "false"
+        ],
+        [
+          2,
+          "weak"
+        ],
+        [
+          3,
+          "false"
+        ]
+      ],
+      "id": 6,
+      "ledger_hash": "7d3521719f43726fb7dde716df819f67261ab24d661e00c282aea693ad217e03",
+      "passed": true,
+      "scene": "甲和丙引文失实，乙只提交二手材料。",
+      "source": "test_settlement.py:81",
+      "test": "test_gate_excludes_before_allocation_and_zero_round",
+      "title": "全轮零有效贡献"
+    }
+  ],
+  "negative": false,
+  "passed": 6,
+  "total": 6
+}

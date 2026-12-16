@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'">
+<title>LUO v2 · 六类离线验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#162d31;font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+main{max-width:1100px;margin:auto;padding:36px 24px}header{border-top:5px solid #123838;padding:19px 0}
+b,small{font-variant-numeric:tabular-nums}small{letter-spacing:.06em;color:#375d59}h1{font-size:clamp(24px,4vw,40px);line-height:1.3;margin:12px 0}
+p{margin:.4em 0}header p,footer{color:#405658}article{background:#fffefa;border:1px solid #d9dfd7;border-radius:8px;padding:17px 21px;margin-bottom:12px;break-inside:avoid}
+h2{margin:0 0 3px;font-size:19px}h2 span{color:#09614e;float:right;font-size:15px}h2 em{font:normal 15px ui-monospace,monospace;color:#737e75;margin-right:12px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 0}section div{padding:9px 13px;background:#f2f2ec;border-radius:6px}section div+div{background:#e8f4ed}
+.bad span,.bad summary{color:#ac301b}.bad section div+div{background:#fff0e8}
+summary{cursor:pointer;color:#355759;overflow-wrap:anywhere;font-size:14px}code{overflow-wrap:anywhere}a{color:#105c58}
+details p{font-size:14px}footer{font-size:14px;margin-top:24px}
+@media(max-width:650px){section{grid-template-columns:1fr;gap:6px}main{padding:20px 12px}article{padding:15px}}
+@media print{body{background:white;font-size:12px}main{padding:0}h2{font-size:15px}article{padding:8px 12px}section{padding:5px}}
+</style><main><header><small>LUO v2　 /　离线核验与结算　 /　2026-12-14</small>
+<h1>六类离线验收 · 6/6 通过</h1>
+<p>甲、乙、丙依次对应 UID 1、2、3。每个场景单独结算 100 个应用分，条件组上限 80，补充预留 15，确认预留 5。</p>
+<p>虚构材料共两行，第一行要求按月报告，第二行说明豁免时可按季报告。前两项沿用同一份上轮月报账本。其余各项独立起算。</p></header>
+<article class="ok"><h2><span>通过</span><em>01</em>跨轮重复</h2>
+<p>上一轮已记入月报义务，本轮换句话再交。</p><section>
+<div><small>预期　甲 / 乙 / 丙</small><p>0 / 0 / 0 分，未赚 100。重复。账本保留月报，待补 0 项，例外 0 条。</p></div>
+<div><small>实际　甲 / 乙 / 丙</small><p>0 / 0 / 0 分，未赚 100。重复。账本保留月报，待补 0 项，例外 0 条。</p></div>
+</section><details><summary>检查明细　·　test_settlement.py:47　·　results.json 第 1 项</summary>
+<p>✓ 预算守恒　✓ 分数有凭证　✓ 名单及资格　✓ 地图与账本一致　✓ 非有效项无分　✓ 旧账未改且锚定　✓ 预期与实际一致</p>
+<p>复用样例　<code>test_previous_is_pinned_and_not_mutated</code></p><p>知识账本 SHA-256　<code>027ca00c36c5d7b167d57a66cf581197575e567446b6b7e82d2f9d85001b9d99</code></p></details></article>
+<article class="ok"><h2><span>通过</span><em>02</em>补充例外</h2>
+<p>在已知月报义务上补充豁免允许季报的原文。</p><section>
+<div><small>预期　甲 / 乙 / 丙</small><p>0 / 0 / 15 分，未赚 85。采纳。账本保留月报、豁免，待补 0 项，例外 1 条。</p></div>
+<div><small>实际　甲 / 乙 / 丙</small><p>0 / 0 / 15 分，未赚 85。采纳。账本保留月报、豁免，待补 0 项，例外 1 条。</p></div>
+</section><details><summary>检查明细　·　test_settlement.py:71　·　results.json 第 2 项</summary>
+<p>✓ 预算守恒　✓ 分数有凭证　✓ 名单及资格　✓ 地图与账本一致　✓ 非有效项无分　✓ 旧账未改且锚定　✓ 例外与来源　✓ 预期与实际一致</p>
+<p>复用样例　<code>test_known_issue_and_new_exception</code></p><p>知识账本 SHA-256　<code>9bddc322a39a48847df6941c1f39bd3a66bca11d95871a5f741fec538ee21ded</code></p></details></article>
+<article class="ok"><h2><span>通过</span><em>03</em>伪造引文</h2>
+<p>引用第一行中不存在的句子。</p><section>
+<div><small>预期　甲 / 乙 / 丙</small><p>0 / 0 / 0 分，未赚 100。拒收。无有效条件入账，待补 0 项，例外 0 条。</p></div>
+<div><small>实际　甲 / 乙 / 丙</small><p>0 / 0 / 0 分，未赚 100。拒收。无有效条件入账，待补 0 项，例外 0 条。</p></div>
+</section><details><summary>检查明细　·　test_review.py:59　·　results.json 第 3 项</summary>
+<p>✓ 预算守恒　✓ 分数有凭证　✓ 名单及资格　✓ 地图与账本一致　✓ 非有效项无分　✓ 失实只拒单项　✓ 同人另一条有效提交仍获分　✓ 预期与实际一致</p>
+<p>复用样例　<code>test_mismatched_quote_or_known_line_is_false</code></p><p>知识账本 SHA-256　<code>969a5d61ef1b88ed0891329726cbcedc4a3b1dda63fcd38c26bfc848f3f94631</code></p></details></article>
+<article class="ok"><h2><span>通过</span><em>04</em>证据不足</h2>
+<p>仅有二手转述，缺少可核验的原始材料。</p><section>
+<div><small>预期　甲 / 乙 / 丙</small><p>0 / 0 / 0 分，未赚 100。待补证。无有效条件入账，待补 1 项，例外 0 条。</p></div>
+<div><small>实际　甲 / 乙 / 丙</small><p>0 / 0 / 0 分，未赚 100。待补证。无有效条件入账，待补 1 项，例外 0 条。</p></div>
+</section><details><summary>检查明细　·　test_review.py:68　·　results.json 第 4 项</summary>
+<p>✓ 预算守恒　✓ 分数有凭证　✓ 名单及资格　✓ 地图与账本一致　✓ 非有效项无分　✓ 待补项可追溯　✓ 预期与实际一致</p>
+<p>复用样例　<code>test_missing_material_and_secondary_only_stay_pending</code></p><p>知识账本 SHA-256　<code>7b08b14049d7d4f7555910717425ecc8c491aae83c9582a564da84947ca64591</code></p></details></article>
+<article class="ok"><h2><span>通过</span><em>05</em>同轮重复共享封顶</h2>
+<p>甲报两次，乙报一次，三条指向同一月报义务。</p><section>
+<div><small>预期　甲 / 乙 / 丙</small><p>40 / 40 / 0 分，未赚 20。采纳、采纳、重复。账本保留月报，待补 0 项，例外 0 条。</p></div>
+<div><small>实际　甲 / 乙 / 丙</small><p>40 / 40 / 0 分，未赚 20。采纳、采纳、重复。账本保留月报，待补 0 项，例外 0 条。</p></div>
+</section><details><summary>检查明细　·　test_settlement.py:39　·　results.json 第 5 项</summary>
+<p>✓ 预算守恒　✓ 分数有凭证　✓ 名单及资格　✓ 地图与账本一致　✓ 非有效项无分　✓ 两人各一次　✓ 预期与实际一致</p>
+<p>复用样例　<code>test_alias_and_same_round_independent_uids</code></p><p>知识账本 SHA-256　<code>76e473e28a631aa79cfde79e8b8dbffb32d811bfe186aedf94165d9d70dfdabb</code></p></details></article>
+<article class="ok"><h2><span>通过</span><em>06</em>全轮零有效贡献</h2>
+<p>甲和丙引文失实，乙只提交二手材料。</p><section>
+<div><small>预期　甲 / 乙 / 丙</small><p>0 / 0 / 0 分，未赚 100。待补证、拒收、拒收。无有效条件入账，待补 1 项，例外 0 条。</p></div>
+<div><small>实际　甲 / 乙 / 丙</small><p>0 / 0 / 0 分，未赚 100。待补证、拒收、拒收。无有效条件入账，待补 1 项，例外 0 条。</p></div>
+</section><details><summary>检查明细　·　test_settlement.py:81　·　results.json 第 6 项</summary>
+<p>✓ 预算守恒　✓ 分数有凭证　✓ 名单及资格　✓ 地图与账本一致　✓ 非有效项无分　✓ 失实只拒单项　✓ 待补项可追溯　✓ 预期与实际一致</p>
+<p>复用样例　<code>test_gate_excludes_before_allocation_and_zero_round</code></p><p>知识账本 SHA-256　<code>7d3521719f43726fb7dde716df819f67261ab24d661e00c282aea693ad217e03</code></p></details></article>
+<footer>按项目 v2 的来源核验与结算逻辑计算。未使用钱包或签名，不涉及链上登记、共识或实际收益。多 UID 共享额度不证明参与者相互独立。<br>
+<a href="results.json">逐项判定与账本</a> · <a href="README.md">验收说明与复跑方法</a></footer></main></html>

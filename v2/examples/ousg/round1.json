@@ -1,0 +1,223 @@
+{
+  "manifest": {
+    "baseline_hash": "dadee9b140ec83ce380a71cd23b255da6518bde04549b788bb0e9d8c4f74c3ae",
+    "budget_weights": {
+      "confirmation_cap_units": 5,
+      "group_caps": [
+        {
+          "condition_group_id": "us-qp-allowlist-gate",
+          "units": 80
+        }
+      ],
+      "total_units": 100,
+      "upgrade_reserve_units": 15
+    },
+    "known_issues": [],
+    "policy_version": "equal-cap-1",
+    "round_id": "local-ad33ff61ab606eb2ec0e682f9f2ee744990624ed9140aaaedeafd8fb950c07ff-6fb8b0194b5e5dde",
+    "source_manifest": [
+      {
+        "authority": "official",
+        "sha256": "ab02c5627730d55199384ecd5f66ce8450e1a9bd67f7b9e720a301dce76221c3",
+        "source_id": "us-sec-17cfr-230-506c"
+      },
+      {
+        "authority": "official",
+        "sha256": "163fc6a8d26e6f353d43a3a1f0d45210169e6f6a58c44189bbbcb52b623be51c",
+        "source_id": "hk-sfc-circular-26ec23"
+      },
+      {
+        "authority": "official",
+        "sha256": "7a4f416b13155ce388b7ec79288b30dc74d1545958acc9fe3614cf0e68d34e93",
+        "source_id": "ondo-ousg-official-docs"
+      },
+      {
+        "authority": "secondary",
+        "sha256": "509fb7f8f7a8b25ecfb3401e03e333c80c4057565a3cef022fec8b2b85f22d56",
+        "source_id": "secondary-market-blog"
+      }
+    ],
+    "task_id": "ousg-cross-border-v2"
+  },
+  "reviews": [
+    {
+      "contribution": {
+        "contribution_id": "uid1-us-gate",
+        "proposition": "OUSG investment and transfers are restricted to onboarded Qualified-Access participants who satisfy Rule 506(c) verified accredited-investor and Section 2(a)(51) qualified-purchaser requirements; open US retail distribution is not permitted.",
+        "source_refs": [
+          "ondo-ousg-official-docs",
+          "us-sec-17cfr-230-506c"
+        ],
+        "target_claim_id": "ousg-retail-access"
+      },
+      "finding": {
+        "budget_pool": "group",
+        "condition_group_id": "us-qp-allowlist-gate",
+        "finding_id": "us-qp-and-onboarded-transfer-gate",
+        "value_kind": "discovery"
+      },
+      "uid": 1,
+      "verification": {
+        "attribution_share": 0,
+        "condition_group_id": "us-qp-allowlist-gate",
+        "contribution_id": "uid1-us-gate",
+        "gate_reasons": [],
+        "missing_evidence": [],
+        "outcome": "accepted",
+        "reasons": [
+          "Claim and frozen evidence match a reviewed rubric entry."
+        ],
+        "round_id": "local-ad33ff61ab606eb2ec0e682f9f2ee744990624ed9140aaaedeafd8fb950c07ff-6fb8b0194b5e5dde",
+        "schema_version": "luo.verification.v2",
+        "source_status": "verified",
+        "support_relation": "supports",
+        "task_id": "ousg-cross-border-v2",
+        "value_kind": "discovery",
+        "verification_id": "v-0bc78b0415cab15be60991c82a518e9a0ced94ff062265c5f8f0b86e6d16dcf8",
+        "verification_tier": "semantic_reviewed"
+      }
+    },
+    {
+      "contribution": {
+        "contribution_id": "uid2-us-paraphrase",
+        "proposition": "OUSG investment and transfers are restricted to onboarded Qualified-Access participants who satisfy Rule 506(c) verified accredited-investor and Section 2(a)(51) qualified-purchaser requirements; open US retail distribution is not permitted.",
+        "source_refs": [
+          "ondo-ousg-official-docs",
+          "us-sec-17cfr-230-506c"
+        ],
+        "target_claim_id": "ousg-retail-access"
+      },
+      "finding": {
+        "budget_pool": "group",
+        "condition_group_id": "us-qp-allowlist-gate",
+        "finding_id": "us-qp-and-onboarded-transfer-gate",
+        "value_kind": "discovery"
+      },
+      "uid": 2,
+      "verification": {
+        "attribution_share": 0,
+        "condition_group_id": "us-qp-allowlist-gate",
+        "contribution_id": "uid2-us-paraphrase",
+        "gate_reasons": [],
+        "missing_evidence": [],
+        "outcome": "accepted",
+        "reasons": [
+          "Claim and frozen evidence match a reviewed rubric entry."
+        ],
+        "round_id": "local-ad33ff61ab606eb2ec0e682f9f2ee744990624ed9140aaaedeafd8fb950c07ff-6fb8b0194b5e5dde",
+        "schema_version": "luo.verification.v2",
+        "source_status": "verified",
+        "support_relation": "supports",
+        "task_id": "ousg-cross-border-v2",
+        "value_kind": "discovery",
+        "verification_id": "v-61ad710c1716752183f28c278b302e31269912c2711c3da320ec8c405dbe007d",
+        "verification_tier": "semantic_reviewed"
+      }
+    },
+    {
+      "contribution": {
+        "contribution_id": "uid3-hk-branch",
+        "proposition": "Hong Kong SFC Circular 26EC23 permits retail secondary trading on SFC-licensed VATPs only for SFC-authorised tokenised investment products subject to prior SFC consultation; because OUSG discloses no registration in any jurisdiction, the circular remains a conditional framework rather than authorization for OUSG retail trading.",
+        "source_refs": [
+          "hk-sfc-circular-26ec23",
+          "ondo-ousg-official-docs"
+        ],
+        "target_claim_id": "ousg-retail-access"
+      },
+      "finding": {
+        "branch_condition": "Hong Kong retail secondary trading applies only if the tokenised fund is SFC-authorised and traded on an SFC-licensed VATP after prior SFC consultation.",
+        "budget_pool": "upgrade_reserve",
+        "condition_group_id": "hk-sfc-conditional-branch",
+        "finding_id": "hk-vatp-requires-sfc-authorisation",
+        "value_kind": "discovery"
+      },
+      "uid": 3,
+      "verification": {
+        "attribution_share": 0,
+        "condition_group_id": "hk-sfc-conditional-branch",
+        "contribution_id": "uid3-hk-branch",
+        "gate_reasons": [],
+        "missing_evidence": [],
+        "outcome": "accepted",
+        "reasons": [
+          "Claim and frozen evidence match a reviewed rubric entry."
+        ],
+        "round_id": "local-ad33ff61ab606eb2ec0e682f9f2ee744990624ed9140aaaedeafd8fb950c07ff-6fb8b0194b5e5dde",
+        "schema_version": "luo.verification.v2",
+        "source_status": "verified",
+        "support_relation": "conditional",
+        "task_id": "ousg-cross-border-v2",
+        "value_kind": "discovery",
+        "verification_id": "v-8cbf75e0b8683fa1fbc76ea931766d2721b2dab10ca81a5e64b314811658153b",
+        "verification_tier": "semantic_reviewed"
+      }
+    },
+    {
+      "contribution": {
+        "contribution_id": "uid3-eea-rumor-gap",
+        "source_refs": [
+          "secondary-market-blog"
+        ],
+        "target_claim_id": "ousg-retail-access"
+      },
+      "finding": null,
+      "uid": 3,
+      "verification": {
+        "attribution_share": 0,
+        "condition_group_id": null,
+        "contribution_id": "uid3-eea-rumor-gap",
+        "gate_reasons": [],
+        "missing_evidence": [
+          "Supply an official frozen passage and its exact locator."
+        ],
+        "outcome": "pending_evidence",
+        "reasons": [
+          "Verification needs additional evidence."
+        ],
+        "round_id": "local-ad33ff61ab606eb2ec0e682f9f2ee744990624ed9140aaaedeafd8fb950c07ff-6fb8b0194b5e5dde",
+        "schema_version": "luo.verification.v2",
+        "source_status": "insufficient",
+        "support_relation": "unresolved",
+        "task_id": "ousg-cross-border-v2",
+        "value_kind": null,
+        "verification_id": "v-e7852728768bcb88d960f4c4e49f2b53d67a31ad6343cd65e5746417446aec8f",
+        "verification_tier": "unresolved"
+      }
+    },
+    {
+      "contribution": {
+        "contribution_id": "uid3-bad-quote",
+        "source_refs": [
+          "hk-sfc-circular-26ec23"
+        ],
+        "target_claim_id": "ousg-retail-access"
+      },
+      "finding": null,
+      "uid": 3,
+      "verification": {
+        "attribution_share": 0,
+        "condition_group_id": null,
+        "contribution_id": "uid3-bad-quote",
+        "gate_reasons": [],
+        "missing_evidence": [],
+        "outcome": "rejected",
+        "reasons": [
+          "Exact quotation absent at hk-sfc-circular-26ec23 / line:1."
+        ],
+        "round_id": "local-ad33ff61ab606eb2ec0e682f9f2ee744990624ed9140aaaedeafd8fb950c07ff-6fb8b0194b5e5dde",
+        "schema_version": "luo.verification.v2",
+        "source_status": "false_citation",
+        "support_relation": "unchecked",
+        "task_id": "ousg-cross-border-v2",
+        "value_kind": null,
+        "verification_id": "v-f6aff80da5407f3bbb023be1a3c10b9f84ff732430b3bf389c7b720f30ad983d",
+        "verification_tier": "mechanical"
+      }
+    }
+  ],
+  "uids": [
+    1,
+    2,
+    3
+  ]
+}

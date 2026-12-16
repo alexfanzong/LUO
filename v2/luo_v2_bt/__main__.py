@@ -23,17 +23,17 @@ def draft_options(parser, required):
     parser.add_argument("--draft", type=Path, required=required, help="signed Ed25519 source round")
     parser.add_argument("--expected", type=Path, required=required, help="source expected_result.json")
     parser.add_argument("--coordinator", required=required, help="pinned source coordinator verify key")
-    parser.add_argument("--ports", nargs=3, type=int, metavar=("UID1","UID2","UID3"), required=required)
+    parser.add_argument("--ports", nargs="+", type=int, metavar="PORT", required=required)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command")
-    preview = commands.add_parser("dry-run", help="capture locally, then read and project the 525 roster")
+    preview = commands.add_parser("dry-run", help="three-miner 525 dry run or four-miner offline projection")
     draft_options(preview, True)
     preview.add_argument("--output-dir", required=True, type=Path, help="new directory for run evidence")
     preview.add_argument("--metadata-cache", type=Path, help="optional verified testnet metadata cache")
-    local = commands.add_parser("loopback", help="run three local miners with ephemeral identities")
+    local = commands.add_parser("loopback", help="run three or four local miners with ephemeral identities")
     local.add_argument("--output", required=True, type=Path, help="new local evidence file")
     draft_options(local, False)
     replay = commands.add_parser("replay", help="verify and replay a saved SR25519 round")
@@ -43,6 +43,7 @@ def main():
     if argv[:1] == ["--dry-run"]:
         argv = ["dry-run", *argv[1:]]
     args = parser.parse_args(argv)
+    os.umask(0o077)
     os.environ["READ_ONLY"] = "1"
     installed = check_sdk()
     if args.command == "dry-run":
@@ -58,7 +59,12 @@ def main():
     if args.command == "loopback":
         from .isolation import loopback_only
         sys.addaudithook(loopback_only)
-        from .loopback import run
+        if args.ports and len(args.ports)==4:
+            if not args.draft:
+                parser.error("Four miners require an authenticated source round")
+            from .loopback_four import run
+        else:
+            from .loopback import run
         if args.output.exists():
             parser.error("Output file already exists")
         draft = None

@@ -1,0 +1,5 @@
+# NetUID 525 · four local miners
+
+The archived triple still uses loopback.py and roster.py. The four-port path uses loopback_four.py with the original SDK worker, the same authenticated fixture protocol, and four explicit UID slots. Use a signed four-miner draft, its independently verified expected result, and the trusted public coordinator. The standard loopback and dry-run commands accept four distinct port numbers. A four-port dry run stops after an **offline** positive-only ordinary projection. It never treats ephemeral keys as current members. Replay works with both old and new reports.
+
+The public-only roster_four.collect adapter needs a storage reader fixed to one confirmed block plus independently anchored hotkeys and owners. It checks all five UID mappings and both coldkey ownership lists. UID 4 must correspond to the recorded 525 registration at block 8651637. Only a separate future approval can authorize a real round or a chain operation. No passwords, answer files or wallet material belong here.
